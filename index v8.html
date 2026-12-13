@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e78">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Absensi Masuk • Amigoo Makassar</title>
+<style>
+  :root{
+    --brand:#1f4e78; --brand2:#2e75b6; --bg:#f3f5f8; --card:#fff; --text:#1d2433; --muted:#6b7280;
+    --line:#e3e7ee; --ok:#15803d; --okbg:#dcfce7; --bad:#b91c1c; --badbg:#fee2e2; --warn:#b45309; --warnbg:#fef3c7;
+    --info:#1d4ed8; --infobg:#dbeafe; --radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;padding-bottom:110px}
+  button,input,select,textarea{font:inherit}
+  .hidden{display:none!important}
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+  .login-card{background:#fff;border-radius:16px;padding:30px 26px;width:100%;max-width:380px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .logo{font-weight:800;letter-spacing:.5px;color:var(--brand);font-size:22px}
+  .logo small{display:block;font-weight:500;color:var(--muted);font-size:13px;letter-spacing:0;margin-top:2px}
+  label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--brand2);border-color:transparent}
+  .btn{border:0;border-radius:8px;padding:10px 16px;cursor:pointer;background:var(--brand);color:#fff;font-weight:600}
+  .btn:hover{filter:brightness(1.1)} .btn:disabled{opacity:.6;cursor:wait}
+  .btn.block{width:100%;margin-top:20px;padding:12px}
+  .btn.ghost{background:#eef2f7;color:var(--text)} .btn.ok{background:var(--ok)} .btn.bad{background:var(--bad)} .btn.warn{background:#d97706} .btn.sm{padding:6px 10px;font-size:13px;white-space:nowrap}
+  .err{color:var(--bad);font-size:13px;margin-top:10px;min-height:18px}
+  header{background:var(--brand);color:#fff;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  header .logo{color:#fff;font-size:17px} header .logo small{color:#cfe0f3;font-size:11px}
+  .clock{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
+  .clock b{font-size:20px;display:block;line-height:1.1}
+  .clock span{font-size:11px;color:#cfe0f3}
+  .who{background:rgba(255,255,255,.15);padding:5px 10px;border-radius:20px;font-size:12px}
+  nav{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:2px;padding:0 8px;overflow-x:auto}
+  nav button{background:none;border:0;padding:13px 12px;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+  nav button.active{color:var(--brand);border-bottom-color:var(--brand)}
+  main{padding:14px;max-width:1200px;margin:0 auto}
+  .card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:14px}
+  .card h3{margin:0 0 10px;font-size:16px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  .row > div{flex:1;min-width:140px}
+  .row label{margin-top:0}
+  .tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+  .tag.big{font-size:18px;padding:6px 16px;margin-top:10px}
+  .t-ok{background:var(--okbg);color:var(--ok)} .t-bad{background:var(--badbg);color:var(--bad)}
+  .t-warn{background:var(--warnbg);color:var(--warn)} .t-info{background:var(--infobg);color:var(--info)} .t-mute{background:#eef2f7;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}
+  .stat{background:#fff;border-radius:var(--radius);padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;border:2px solid transparent}
+  .stat.on{border-color:var(--brand2)}
+  .stat b{font-size:26px;display:block} .stat span{color:var(--muted);font-size:12px}
+  .tbl{width:100%;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  th{background:#f7f9fc;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+  tr.bad td{background:#fff5f5} tr.warn td{background:#fffbeb}
+  td .wrap{white-space:normal;min-width:160px}
+  .empty{color:var(--muted);text-align:center;padding:18px}
+  .muted{color:var(--muted);font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--text)}
+  .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .msg{margin-top:10px;font-size:14px}
+  .modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:90}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:460px;max-height:92vh;overflow:auto}
+  .modal-box.wide{max-width:760px}
+  .modal-box h3{margin:0 0 6px}
+  .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+  .sync{padding:5px 10px;border-radius:20px;font-size:12px;cursor:pointer;border:0;color:#fff;font-weight:600}
+  .sync.ok{background:rgba(34,197,94,.35)} .sync.pend{background:rgba(245,158,11,.5)} .sync.bad{background:rgba(239,68,68,.6)}
+  .warnbar{background:var(--badbg);color:var(--bad);border:1px solid #fca5a5;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-weight:600;font-size:13px}
+  .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;color:var(--text);cursor:pointer}
+  .chk input{width:auto;margin:3px 0 0}
+  .toast{position:fixed;bottom:112px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;z-index:120;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+  .toast.show{opacity:1}
+  .klist{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:10px}
+  .klist label{display:flex;gap:8px;align-items:center;margin:6px 0;color:var(--text);font-size:14px}
+  .klist input{width:auto}
+  .sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+
+  /* ===== Layar security ===== */
+  .petbar{background:#fff;border-radius:var(--radius);padding:10px 14px;margin-bottom:10px;display:flex;gap:10px;align-items:center;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .petbar div{flex:1;line-height:1.35}
+  .scan-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:900px){.scan-grid{grid-template-columns:420px 1fr}}
+  .cam{position:relative;background:#000;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;max-height:46vh;width:100%}
+  .cam video{width:100%;height:100%;object-fit:cover;display:block}
+  .cam .frame{position:absolute;inset:18% 18%;border:3px solid rgba(255,255,255,.85);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.28);pointer-events:none}
+  .cam .cmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:16px;font-weight:600;background:rgba(0,0,0,.6)}
+  .result{border-radius:var(--radius);padding:14px;text-align:center;min-height:120px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+  .result .r-big{font-size:clamp(24px,6vw,40px);font-weight:900;line-height:1.1;word-break:break-word}
+  .result .r-sub{font-size:clamp(15px,3.6vw,20px);font-weight:700}
+  .result .r-note{font-size:14px;opacity:.9}
+  .result.idle{background:#eef2f7;color:var(--muted)}
+  .result.ok{background:var(--okbg);color:var(--ok)}
+  .result.info{background:var(--infobg);color:var(--info)}
+  .result.warn{background:var(--warnbg);color:var(--warn)}
+  .result.bad{background:var(--badbg);color:var(--bad)}
+  .ph{width:92px;height:92px;border-radius:14px;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);background:#cbd5e1;color:#475569;font-weight:900;font-size:38px;display:flex;align-items:center;justify-content:center}
+  .ph.xl{width:min(44vw,190px);height:min(44vw,190px);font-size:72px;border-radius:20px}
+  .feed .fi{padding:10px 10px 10px 12px;border-left:5px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;animation:fin .8s}
+  .fi .ftime{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+  .fi .fx{color:var(--muted);font-size:13px;margin-top:3px}
+  .fi .fb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .fi.ok{border-left-color:var(--ok)} .fi.info{border-left-color:var(--info)}
+  .fi.warn{border-left-color:#d97706;background:#fffbeb} .fi.bad{border-left-color:var(--bad);background:#fff7f7}
+  .fi.late5{animation:blinkRow 1s step-end infinite}
+  @keyframes fin{from{background:#fef08a}}
+  @keyframes blinkRow{50%{background:#fde68a}}
+  .feed{max-height:56vh;overflow:auto}
+  /* overlay peringatan layar penuh */
+  .ov{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:14px;color:#fff;text-align:center;overflow:auto}
+  .ov.telat{color:#2a1500;animation:blkO .9s step-end infinite}
+  .ov.lewat{animation:blkR .8s step-end infinite}
+  @keyframes blkO{0%,100%{background:#fb923c}50%{background:#ffd7a8}}
+  @keyframes blkR{0%,100%{background:#dc2626}50%{background:#7f1d1d}}
+  .ov.ganda{background:#c2410c} .ov.tolak{background:#b91c1c} .ov.wait{background:#a16207} .ov.pilih{background:#1d4ed8} .ov.sukses{background:#15803d}
+  .ov-box{max-width:620px;width:100%}
+  .ov-title{font-size:clamp(30px,8vw,64px);font-weight:900;line-height:1.05;margin-top:10px}
+  .ov-sub{font-size:clamp(18px,4.4vw,32px);font-weight:800;margin-top:10px}
+  .ov-name{display:inline-block;margin-top:14px;background:rgba(255,255,255,.2);border:3px solid currentColor;border-radius:14px;padding:8px 22px;font-size:clamp(22px,6vw,40px);font-weight:900;word-break:break-word}
+  .ov-info{font-size:clamp(15px,3.6vw,22px);margin-top:12px;opacity:.95}
+  .ov .ph{margin:0 auto}
+  .ovb{display:block;width:100%;max-width:440px;margin:12px auto 0;padding:16px;font-size:22px;font-weight:900;border-radius:14px;border:3px solid #fff;background:#fff;color:#111827;cursor:pointer}
+  .ovb.sec{background:transparent;color:inherit;border-color:currentColor;font-size:18px}
+  .ovb.big{font-size:26px;padding:20px}
+  .ovb:disabled{opacity:.45}
+  .reasons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+  /* ===== Halaman approval lewat link ===== */
+  #approvePage{min-height:100vh;padding:16px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:flex;align-items:flex-start;justify-content:center}
+  .apr-card{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:440px;box-shadow:0 20px 50px rgba(0,0,0,.25);margin-top:4vh}
+  .apr-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .apr-row span{color:var(--muted)} .apr-row b{text-align:right}
+  .apr-btns{display:flex;gap:10px;margin-top:16px}
+  .apr-btns .btn{flex:1;padding:16px;font-size:18px}
+.lp-hero{border-radius:14px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,#1b7f4b,#26a269)}.lp-hero.lp-r{background:linear-gradient(135deg,#a32020,#d23b3b)}.lp-hero small{opacity:.9;font-size:13px}.lp-n{font-size:42px;font-weight:800;line-height:1.1}.lp-n span{font-size:17px;font-weight:600;opacity:.92}
+.lp-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.lp-t{background:#f1f4f7;border-radius:12px;padding:8px 2px;text-align:center}.lp-t b{display:block;font-size:22px}.lp-t i{font-style:normal;font-size:11px;color:#5b6778}.lp-t.lp-g b{color:#1b7f4b}.lp-t.lp-o b{color:#c26a00}.lp-t.lp-r b{color:#c62828}.lp-t.lp-b b{color:#1d4f91}
+.lp-card{background:#f7f9fb;border-radius:14px;padding:11px 12px;margin-top:10px}.lp-card h5{margin:0 0 6px;font-size:12px;letter-spacing:.5px;color:#46546a;text-transform:uppercase}
+.lp-tb{width:100%;border-collapse:collapse;font-size:14px}.lp-tb th{font-size:11px;color:#5b6778;text-align:center;font-weight:600;padding:2px}.lp-tb th:first-child,.lp-tb td:first-child{text-align:left}.lp-tb td{padding:7px 2px;border-top:1px solid #e6ebf0;text-align:center}.lp-tb td:first-child{font-weight:700}.lp-tb tfoot td{font-weight:800;border-top:2px solid #cfd6df}.lp-bad{color:#c62828;font-weight:700}
+.lp-li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #e6ebf0;font-size:14px}.lp-li:first-of-type{border-top:0}.lp-li span:last-child{color:#6b7787;white-space:nowrap}.lp-li small{color:#6b7787}
+.lp-chip{display:inline-block;background:#e8ecf1;border-radius:999px;padding:3px 9px;margin:2px 3px 2px 0;font-size:13px}.lp-det{font-size:13px;color:#46546a;line-height:1.55}
+.lp-btn{display:block;width:100%;text-align:center;border-radius:12px;padding:13px;font-weight:700;margin-top:8px;font-size:15px;border:0;text-decoration:none;cursor:pointer}.lp-wa{background:#1f9d55;color:#fff}.lp-gh{background:#e8ecf1;color:#243142}
+.lp-warn{background:#fff3cd;color:#7a5200;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="login" class="hidden">
+  <form class="login-card" id="loginForm" autocomplete="off">
+    <div class="logo">AMIGOO MAKASSAR<small>Absensi Masuk &amp; Pulang Karyawan</small></div>
+    <button type="button" class="btn block hidden" id="bioLg" style="margin-bottom:12px"></button>
+    <label>Username</label>
+    <input id="lgUser" autocapitalize="none" autocomplete="off" required>
+    <label>Password</label>
+    <input id="lgPass" type="password" autocomplete="off" required>
+    <label class="chk"><input type="checkbox" id="lgIngat" checked> <span>Ingat login di perangkat ini<br><small class="muted">Aplikasi langsung terbuka setelah Chrome ditutup. Wajib dicentang di HP Security.</small></span></label>
+    <button class="btn block" id="lgBtn">Masuk</button>
+    <div class="err" id="lgErr"></div>
+  </form>
+</section>
+
+<!-- ================= HALAMAN APPROVAL (dari link WA) ================= -->
+<section id="approvePage" class="hidden">
+  <div class="apr-card" id="aprCard"><div class="muted">Memuat…</div></div>
+</section>
+
+<!-- ================= APLIKASI ================= -->
+<div id="app" class="hidden">
+  <header>
+    <div class="logo">AMIGOO<small>Absensi Masuk &amp; Pulang</small></div>
+    <span class="who" id="who"></span>
+    <button class="sync ok" id="sync" title="Klik untuk kirim sekarang">● Memuat…</button>
+    <div class="clock"><b id="clk">--:--:--</b><span id="clkDate"></span></div>
+    <button class="btn ghost sm" id="logoutBtn">Keluar</button>
+  </header>
+  <nav id="nav">
+    <button data-tab="scan" data-roles="security">Scan</button>
+    <button data-tab="dash" data-roles="manager,supervisor,admin">Dashboard</button>
+    <button data-tab="apr" data-roles="manager,supervisor">Approval &amp; Izin</button>
+    <button data-tab="data" data-roles="manager,supervisor,admin">Data</button>
+    <button data-tab="dl" data-roles="manager,supervisor,admin">Download</button>
+    <button data-tab="set" data-roles="manager">Pengaturan</button>
+    <button data-tab="acc">Akun</button>
+  </nav>
+  <main>
+    <div id="warn" class="warnbar hidden"></div>
+
+    <!-- SCAN (security) -->
+    <section class="tab hidden" id="tab-scan">
+      <div class="petbar"><div id="petTxt"></div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end"><button class="btn ghost sm" id="bioBtn">👆 Sidik jari</button><button class="btn ghost sm" id="lapBtn">📋 Laporan</button><button class="btn ghost sm" id="petBtn">Ganti Petugas</button></div></div>
+      <div class="hidden" id="izinInfo" style="background:#eaf2ff;border:1px solid #b6d0ff;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:14px"></div>
+      <div class="scan-grid">
+        <div>
+          <div class="cam"><video id="cam" playsinline muted autoplay></video><div class="frame"></div><button type="button" id="camFlip" class="btn sm" style="position:absolute;top:8px;right:8px;z-index:3;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.5)">⟲ Ganti kamera</button><div class="cmsg hidden" id="camMsg"></div></div>
+          <div class="result idle" id="result" style="margin-top:10px"><div class="r-big">SIAP SCAN</div><div class="r-sub">Arahkan kamera ke QR ID Card</div></div>
+        </div>
+        <div class="card" style="margin:0">
+          <h3>Hari ini <span class="muted" id="feedInfo"></span></h3>
+          <div class="feed" id="feed"><div class="empty">Belum ada scan</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="tab hidden" id="tab-dash">
+      <div class="muted" id="dashInfo" style="margin-bottom:10px"></div>
+      <div class="stats" id="dashStats"></div>
+      <div class="card"><div class="chips" id="dashChips" style="margin-bottom:10px"></div><div class="tbl" id="dashTbl"></div></div>
+    </section>
+
+    <!-- APPROVAL -->
+    <section class="tab hidden" id="tab-apr">
+      <div class="card" id="izinBox"></div>
+      <div class="card"><h3>Menunggu keputusan</h3><div id="aprPend"></div></div>
+      <div class="card"><h3>Keputusan hari ini</h3><div class="tbl" id="aprRecent"></div></div>
+      <div class="card"><h3>Kunci login Security</h3>
+        <p class="muted">Gunakan jika HP Security tertutup/rusak dan HP lain tidak bisa login karena dianggap masih aktif.</p>
+        <button class="btn warn" id="relSec">Lepas kunci login Security</button></div>
+    </section>
+
+    <!-- DATA -->
+    <section class="tab hidden" id="tab-data">
+      <div class="card">
+        <div class="row">
+          <div><label>Dari</label><input type="date" id="dFrom"></div>
+          <div><label>Sampai</label><input type="date" id="dTo"></div>
+          <div><label>Tampilkan</label><select id="dFilter">
+            <option value="">Semua</option><option value="telat">Terlambat</option><option value="izinT">Izin terlambat (PIN)</option><option value="mangkir">Mangkir / ditolak</option>
+            <option value="izin">Ada izin keluar</option><option value="cepat">Pulang cepat</option><option value="temuan">Ada temuan pemeriksaan</option><option value="tolak">Scan ditolak (log)</option></select></div>
+          <div style="flex:0"><button class="btn" id="dGo">Tampilkan</button></div>
+        </div>
+      </div>
+      <div class="card"><div class="tbl" id="dTbl"></div></div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="tab hidden" id="tab-dl">
+      <div class="card"><h3>Download Excel (dikunci password)</h3>
+        <div class="chips" id="dlChips" style="margin-bottom:10px">
+          <button class="chip" data-q="7">7 hari</button><button class="chip" data-q="14">14 hari</button>
+          <button class="chip" data-q="bulan">Bulan ini</button><button class="chip" data-q="lalu">Bulan lalu</button></div>
+        <div class="row">
+          <div><label>Dari</label><input type="date" id="dlFrom"></div>
+          <div><label>Sampai</label><input type="date" id="dlTo"></div>
+          <div style="flex:0"><button class="btn" id="dlBtn">Download</button></div>
+        </div>
+        <div class="msg muted" id="dlMsg">Berisi: Rekap (terlambat, mangkir, pulang cepat, izin keluar), Absensi Harian, Gerakan Keluar-Masuk, dan Scan Ditolak.</div>
+      </div>
+    </section>
+
+    <!-- PENGATURAN -->
+    <section class="tab hidden" id="tab-set">
+      <div class="sub" id="setNav"></div>
+      <div id="setBody"></div>
+    </section>
+
+    <!-- AKUN -->
+    <section class="tab hidden" id="tab-acc">
+      <div class="card" style="max-width:420px"><h3>Ganti Password</h3>
+        <label>Password lama</label><input type="password" id="pwOld" autocomplete="off">
+        <label>Password baru (min. 6 karakter)</label><input type="password" id="pwNew" autocomplete="off">
+        <button class="btn block" id="pwBtn">Simpan</button><div class="msg" id="pwMsg"></div></div>
+    </section>
+  </main>
+</div>
+
+<!-- Peringatan layar penuh -->
+<div id="ov" class="ov hidden" role="alertdialog" aria-live="assertive"><div class="ov-box" id="ovBox"></div></div>
+
+<!-- Pilih petugas -->
+<div class="modal" id="gate"><div class="modal-box">
+  <h3>Petugas yang bertugas</h3>
+  <p class="muted">Dicatat pada setiap scan. Ubah lewat tombol "Ganti Petugas" jika bergantian.</p>
+  <label>Pencatat (yang memegang HP / scan)</label><select id="gP"></select>
+  <label>Pemeriksa 1 (kendaraan &amp; barang bawaan)</label><select id="gA"></select>
+  <label>Pemeriksa 2 (kendaraan &amp; barang bawaan)</label><select id="gB"></select>
+  <div class="err" id="gErr"></div>
+  <div class="modal-actions"><button class="btn" id="gOk">Mulai</button></div>
+</div></div>
+
+<div class="modal" id="modal"><div class="modal-box" id="mBox">
+  <h3 id="mTitle"></h3><div id="mBody"></div><div class="err" id="mErr"></div>
+  <div class="modal-actions"><button class="btn ghost" id="mCancel">Batal</button><button class="btn" id="mOk">Simpan</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ============================================================
+   KONFIGURASI: isi API_URL dengan URL Web App Google (.../exec)
+   ============================================================ */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwitOPDMGTtxrb8zoE_-r-9iLuR5iKfZPokAC7vUdQhBDPyehxVj_hv-FPiCASMM42a9w/exec';
+
+const TZ = 'Asia/Makassar';
+const S = { token: null, user: null, tab: '', boot: null, D: null, L: null, offset: 0, online: null, lastSync: null, syncing: null,
+  quick: null, lastFail: 0, blocked: false, pet: null, fotos: {}, lastFull: 0, prev: {}, rem: {}, awaitWA: {}, aOpen: false };
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const isMS = () => S.user && ['manager', 'supervisor'].includes(S.user.role);
+const isSec = () => S.user && S.user.role === 'security';
+
+/* ===== LOGIKA INTI (dipakai identik di server dan di HP security) ===== */
+var C_HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+var C_KEYS = ['id', 'tgl', 'jam', 'nama', 'jenis', 'status', 'ket', 'mnt', 'alasan', 'minta', 'aprOleh', 'aprWaktu',
+  'aprAlasan', 'pet', 'p1', 'p2', 'pem', 'pemCat', 'terkait', 'akun', 'upd', 'man'];
+
+function C_norm(s) { return String(s == null ? '' : s).trim().replace(/\s+/g, ' ').toUpperCase(); }
+function C_sec(t) { var p = String(t || '0:0:0').split(':').map(Number); return (p[0] || 0) * 3600 + (p[1] || 0) * 60 + (p[2] || 0); }
+function C_pad(n) { return (n < 10 ? '0' : '') + n; }
+function C_hhmmss(sec) { sec = Math.max(0, Math.round(sec)); return C_pad(Math.floor(sec / 3600)) + ':' + C_pad(Math.floor(sec % 3600 / 60)) + ':' + C_pad(sec % 60); }
+function C_dow(tgl) { return new Date(tgl + 'T12:00:00Z').getUTCDay(); }
+function C_toArr(r) { return C_KEYS.map(function (k) { return String(r[k] == null ? '' : r[k]); }); }
+function C_fromArr(a) { var r = {}; C_KEYS.forEach(function (k, i) { r[k] = a[i] == null ? '' : String(a[i]); }); return r; }
+
+/** "Nama_AMIGOO" atau "Nama#KODE_AMIGOO" */
+function C_parseQr(raw) {
+  var s = String(raw || '').trim();
+  if (!/_AMIGOO$/i.test(s)) return null;
+  var body = s.slice(0, -7), h = body.lastIndexOf('#');
+  var nm = (h >= 0 ? body.slice(0, h) : body).trim().replace(/\s+/g, ' ');
+  if (!nm) return null;
+  return { key: C_norm(nm), kode: h >= 0 ? C_norm(body.slice(h + 1)) : '', tampil: nm };
+}
+
+/** Minggu dan tanggal merah = LIBUR, selain itu BIASA */
+function C_jenisHari(tgl, libur) { return (C_dow(tgl) === 0 || (libur && libur[tgl] != null)) ? 'LIBUR' : 'BIASA'; }
+function C_jadwal(set, jh) {
+  var L = jh === 'LIBUR';
+  return { masuk: C_sec(L ? set.masukLibur : set.masukBiasa), pulang: C_sec(L ? set.pulangLibur : set.pulangBiasa),
+    tol: Number(L ? set.tolLibur : set.tolBiasa) };
+}
+function C_ctx(D, tgl) { var jh = C_jenisHari(tgl, D.libur); return { tgl: tgl, jh: jh, jd: C_jadwal(D.set, jh) }; }
+
+/** Apakah karyawan wajib masuk pada tanggal itu? */
+function C_sp(kar) { return /sales\s*promotion/i.test(String(kar && kar.divisi || '')); }
+function C_wajib(D, kar, tgl, jh) {
+  var key = C_norm(kar.nama);
+  if (kar.aktif !== 'Ya') return { w: false, why: 'NONAKTIF' };
+  if (C_sp(kar)) return { w: false, why: 'SALES PROMOTION' };
+  if ((D.izin || []).some(function (z) { return C_norm(z.nama) === key && z.dari <= tgl && tgl <= z.sampai; })) return { w: false, why: 'IZIN/CUTI' };
+  if (D.piket && D.piket[tgl] && D.piket[tgl][key]) return { w: true, why: 'PIKET' };
+  if (jh === 'BIASA') return { w: true, why: '' };
+  // Minggu / tanggal merah: divisi toko & kasir (termasuk tester, checker kasir) wajib; gudang & admin hanya jika piket
+  return /toko|kasir|tester|checker/i.test(String(kar.divisi || '')) ? { w: true, why: '' } : { w: false, why: 'BUKAN PIKET' };
+}
+
+function C_mkRow(ev, o) {
+  var r = {};
+  C_KEYS.forEach(function (k) { r[k] = ''; });
+  r.id = ev.eid; r.tgl = ev.tgl; r.jam = ev.jam; r.pet = ev.pet || ''; r.p1 = ev.p1 || ''; r.p2 = ev.p2 || '';
+  r.pem = 'OK'; r.akun = ev.by || ''; r.upd = ev.tgl + ' ' + ev.jam; r.mnt = '0';
+  for (var k in o) r[k] = String(o[k]);
+  return r;
+}
+function C_rowsOf(st, key) { return st.rows.filter(function (r) { return C_norm(r.nama) === key; }); }
+
+/** Status karyawan hari itu, dari baris-baris gerakannya */
+function C_state(rows) {
+  var rs = rows.slice().sort(function (a, b) { return a.jam < b.jam ? -1 : a.jam > b.jam ? 1 : 0; });
+  var masuk = null;
+  rs.forEach(function (r) { if (r.jenis === 'MASUK' && !masuk) masuk = r; });
+  if (!masuk) return { s: 'BELUM' };
+  if (masuk.status === 'MENUNGGU') return { s: 'MASUK_MENUNGGU', masuk: masuk };
+  if (masuk.status === 'PERLU APPROVAL') return { s: 'MASUK_PERLU', masuk: masuk };
+  if (masuk.status !== 'OK' && masuk.status !== 'DISETUJUI') return { s: 'MASUK_DITOLAK', masuk: masuk };
+  var ok = function (r) { return r.status === 'OK' || r.status === 'DISETUJUI'; };
+  var pOk = rs.filter(function (r) { return r.jenis === 'PULANG' && ok(r); }).pop();
+  if (pOk) return { s: 'PULANG', masuk: masuk, pulang: pOk };
+  var pend = rs.filter(function (r) { return r.status === 'MENUNGGU' && r.jenis !== 'MASUK'; }).pop();
+  if (pend) return { s: pend.jenis === 'PULANG' ? 'PULANG_MENUNGGU' : 'IZIN_MENUNGGU', masuk: masuk, row: pend };
+  var izin = rs.filter(function (r) { return r.jenis === 'IZIN KELUAR' && ok(r); }).pop();
+  if (izin && !rs.some(function (r) { return r.jenis === 'KEMBALI' && r.terkait === izin.id; })) return { s: 'IZIN_KELUAR', masuk: masuk, izin: izin };
+  return { s: 'DI_DALAM', masuk: masuk };
+}
+
+/** Scan QR oleh security */
+function C_scan(D, st, ev) {
+  if (st.rows.some(function (r) { return r.id === ev.eid; })) return { kind: 'ABAIKAN' };
+  var pq = C_parseQr(ev.qr);
+  if (!pq) return { kind: 'TOLAK', msg: 'Format QR tidak dikenal', nama: '' };
+  var kar = D.kmap[pq.key];
+  if (!kar) return { kind: 'TOLAK', msg: 'Tidak terdaftar', nama: pq.tampil };
+  if (kar.aktif !== 'Ya') return { kind: 'TOLAK', msg: 'Karyawan nonaktif', nama: kar.nama };
+  if ((kar.kode || '') !== pq.kode) return { kind: 'TOLAK', msg: 'Kartu tidak berlaku (sudah diganti)', nama: kar.nama };
+  var key = pq.key, nama = kar.nama, sec = C_sec(ev.jam);
+  var last = st.last[key];
+  if (last != null && Math.abs(sec - last) < D.set.ganda) {
+    return { kind: 'GANDA', nama: nama, key: key, jam: C_hhmmss(last), state: C_state(C_rowsOf(st, key)).s };
+  }
+  st.last[key] = sec;
+  var s = C_state(C_rowsOf(st, key)), cx = C_ctx(D, ev.tgl), row, d, mnt;
+  switch (s.s) {
+    case 'BELUM': {
+      if (C_sp(kar)) { // Sales Promotion: tanpa jadwal, cukup dicatat jam masuknya
+        row = C_mkRow(ev, { nama: nama, jenis: 'MASUK', status: 'OK', ket: 'SP: HADIR', mnt: '0' });
+        st.rows.push(row); return { kind: 'MASUK_SP', nama: nama, key: key, row: row };
+      }
+      d = sec - cx.jd.masuk; mnt = Math.max(0, Math.floor(d / 60));
+      if (d < 60) {
+        row = C_mkRow(ev, { nama: nama, jenis: 'MASUK', status: 'OK', ket: 'TEPAT WAKTU', mnt: '0' });
+        st.rows.push(row); return { kind: 'MASUK_OK', nama: nama, key: key, row: row };
+      }
+      if (d < cx.jd.tol * 60) {
+        row = C_mkRow(ev, { nama: nama, jenis: 'MASUK', status: 'OK', ket: 'TERLAMBAT ' + mnt + ' mnt', mnt: mnt });
+        st.rows.push(row); return { kind: 'MASUK_TERLAMBAT', nama: nama, key: key, row: row, mnt: mnt };
+      }
+      row = C_mkRow(ev, { nama: nama, jenis: 'MASUK', status: 'PERLU APPROVAL', ket: 'LEWAT TOLERANSI ' + mnt + ' mnt', mnt: mnt });
+      st.rows.push(row); return { kind: 'PERLU', nama: nama, key: key, row: row, baru: true };
+    }
+    case 'MASUK_PERLU': return { kind: 'PERLU', nama: nama, key: key, row: s.masuk, baru: false };
+    case 'MASUK_MENUNGGU': return { kind: 'MENUNGGU', nama: nama, key: key, row: s.masuk };
+    case 'PULANG_MENUNGGU': case 'IZIN_MENUNGGU': return { kind: 'MENUNGGU', nama: nama, key: key, row: s.row };
+    case 'MASUK_DITOLAK': return { kind: 'DITOLAK_FINAL', nama: nama, key: key, row: s.masuk };
+    case 'DI_DALAM': return { kind: 'PILIH', nama: nama, key: key, masuk: s.masuk, sp: C_sp(kar) };
+    case 'IZIN_KELUAR':
+      d = sec - C_sec(s.izin.jam); if (d < 0) d += 86400;
+      mnt = Math.floor(d / 60);
+      row = C_mkRow(ev, { nama: nama, jenis: 'KEMBALI', status: 'OK', ket: 'KEMBALI, durasi ' + mnt + ' mnt', mnt: mnt, terkait: s.izin.id, alasan: s.izin.alasan });
+      st.rows.push(row); return { kind: 'KEMBALI', nama: nama, key: key, row: row, mnt: mnt, izin: s.izin };
+    case 'PULANG': return { kind: 'SUDAH_PULANG', nama: nama, key: key, row: s.pulang };
+  }
+  return { kind: 'ABAIKAN' };
+}
+
+/** Setelah scan karyawan yang sudah di dalam: security memilih PULANG atau IZIN KELUAR */
+function C_pilih(D, st, ev) {
+  if (st.rows.some(function (r) { return r.id === ev.eid; })) return { kind: 'ABAIKAN' };
+  var key = C_norm(ev.nama), kar = D.kmap[key];
+  if (!kar) return { kind: 'ABAIKAN' };
+  var rows = C_rowsOf(st, key), s = C_state(rows);
+  if (s.s !== 'DI_DALAM') return { kind: 'ABAIKAN', state: s.s };
+  var cx = C_ctx(D, ev.tgl), sec = C_sec(ev.jam), jenis = ev.pilih === 'PULANG' ? 'PULANG' : 'IZIN KELUAR', o, kind, m;
+  if (C_sp(kar)) { // Sales Promotion: tanpa batas jam dan tanpa approval
+    o = jenis === 'PULANG' ? { status: 'OK', ket: 'SP: PULANG', mnt: '0' } : { status: 'OK', ket: 'SP: IZIN KELUAR', alasan: String(ev.alasan || '').slice(0, 120) };
+    kind = jenis === 'PULANG' ? 'PULANG_OK' : 'IZIN_OK';
+  } else if (jenis === 'PULANG') {
+    if (sec >= cx.jd.pulang) { o = { status: 'OK', ket: 'PULANG NORMAL', mnt: '0' }; kind = 'PULANG_OK'; }
+    else {
+      m = Math.max(1, Math.ceil((cx.jd.pulang - sec) / 60));
+      o = { status: 'PERLU APPROVAL', ket: 'PULANG CEPAT ' + m + ' mnt', mnt: m }; kind = 'PULANG_CEPAT';
+    }
+  } else { o = { status: 'PERLU APPROVAL', ket: 'IZIN KELUAR', alasan: String(ev.alasan || '').slice(0, 120) }; kind = 'IZIN'; }
+  // pakai ulang baris yang belum pernah diminta approval-nya (hindari baris dobel)
+  var old = rows.filter(function (r) { return r.jenis === jenis && r.status === 'PERLU APPROVAL'; }).pop();
+  var row;
+  if (old) { row = old; for (var k in o) row[k] = String(o[k]); row.jam = ev.jam; row.upd = ev.tgl + ' ' + ev.jam; }
+  else { row = C_mkRow(ev, Object.assign({ nama: kar.nama, jenis: jenis }, o)); st.rows.push(row); }
+  return { kind: kind, nama: kar.nama, key: key, row: row };
+}
+
+/** Catatan pemeriksaan kendaraan / barang bawaan */
+function C_catat(st, ev) {
+  var row = st.rows.filter(function (r) { return r.id === ev.target; })[0];
+  if (!row) return { kind: 'ABAIKAN' };
+  row.pem = ev.pem === 'TEMUAN' ? 'TEMUAN' : 'OK';
+  row.pemCat = String(ev.pemCat || '').slice(0, 200);
+  row.upd = ev.tgl + ' ' + ev.jam;
+  return { kind: 'CATAT', row: row };
+}
+
+/** Security meminta approval: baris PERLU APPROVAL -> MENUNGGU */
+function C_minta(st, ev) {
+  var row = st.rows.filter(function (r) { return r.id === ev.target; })[0];
+  if (!row) return { kind: 'ABAIKAN' };
+  if (row.status === 'PERLU APPROVAL') {
+    row.status = 'MENUNGGU'; row.minta = ev.tgl + ' ' + ev.jam; row.upd = row.minta;
+    if (ev.alasan) row.alasan = String(ev.alasan).slice(0, 120);
+    return { kind: 'MINTA', row: row, baru: true };
+  }
+  if (row.status === 'MENUNGGU') return { kind: 'MINTA', row: row, baru: false };
+  return { kind: 'ABAIKAN' };
+}
+
+/** Keputusan approval. kep = 'SETUJU' | 'TOLAK' */
+function C_decide(row, kep, oleh, alasan, stamp) {
+  if (row.status !== 'MENUNGGU' && row.status !== 'PERLU APPROVAL') return false;
+  row.status = kep === 'SETUJU' ? 'DISETUJUI' : 'DITOLAK';
+  row.aprOleh = oleh; row.aprWaktu = stamp; row.aprAlasan = String(alasan || '').slice(0, 200); row.upd = stamp;
+  if (row.status === 'DITOLAK' && row.jenis === 'MASUK' && row.ket.indexOf('LEWAT') === 0 && row.ket.indexOf('MANGKIR') < 0) row.ket += ' - MANGKIR';
+  return true;
+}
+
+/** Hitung ulang keterangan setelah jam diedit manual */
+function C_reklass(D, row) {
+  var cx = C_ctx(D, row.tgl), sec = C_sec(row.jam), d, m;
+  if (row.jenis === 'MASUK' && /^(TEPAT|TERLAMBAT|LEWAT)/.test(row.ket)) {
+    d = sec - cx.jd.masuk; m = Math.max(0, Math.floor(d / 60));
+    row.ket = d < 60 ? 'TEPAT WAKTU' : d < cx.jd.tol * 60 ? 'TERLAMBAT ' + m + ' mnt' : 'LEWAT TOLERANSI ' + m + ' mnt';
+    row.mnt = d < 60 ? '0' : String(m);
+    if (row.status === 'DITOLAK' && row.ket.indexOf('LEWAT') === 0) row.ket += ' - MANGKIR';
+  } else if (row.jenis === 'PULANG' && /^PULANG/.test(row.ket)) {
+    if (sec >= cx.jd.pulang) { row.ket = 'PULANG NORMAL'; row.mnt = '0'; }
+    else { m = Math.max(1, Math.ceil((cx.jd.pulang - sec) / 60)); row.ket = 'PULANG CEPAT ' + m + ' mnt'; row.mnt = String(m); }
+  }
+}
+
+/** PIN izin: baris MASUK (terlambat) atau IZIN KELUAR yang menunggu keputusan */
+function C_pinCek(st, ev) {
+  var row = st.rows.filter(function (r) { return r.id === ev.target; })[0];
+  if (!row) return { ok: false, msg: 'Data scan tidak ditemukan' };
+  if (row.jenis === 'IZIN KELUAR') {
+    if (row.status === 'DISETUJUI') return { ok: false, msg: 'Izin keluar sudah disetujui untuk karyawan ini', sudah: true };
+    if (row.status !== 'PERLU APPROVAL' && row.status !== 'MENUNGGU') return { ok: false, msg: 'Status izin keluar tidak bisa diubah dengan PIN' };
+    return { ok: true, row: row, izin: 'KELUAR' };
+  }
+  if (row.jenis !== 'MASUK') return { ok: false, msg: 'PIN izin hanya untuk keterlambatan masuk atau izin keluar' };
+  if (row.status === 'DISETUJUI' && row.ket.indexOf('IZIN TERLAMBAT') === 0) return { ok: false, msg: 'Izin terlambat sudah tercatat untuk karyawan ini', sudah: true };
+  var late = row.status === 'OK' && row.ket.indexOf('TERLAMBAT') === 0;
+  if (!late && row.status !== 'PERLU APPROVAL' && row.status !== 'MENUNGGU') return { ok: false, msg: 'Karyawan ini tidak terlambat / statusnya tidak bisa diubah dengan PIN' };
+  return { ok: true, row: row, izin: 'TERLAMBAT' };
+}
+function C_pinOk(row, oleh, alasan, stamp) {
+  if (row.jenis === 'IZIN KELUAR') { row.ket = 'IZIN KELUAR'; if (!row.alasan) row.alasan = String(alasan || '').slice(0, 120); }
+  else row.ket = 'IZIN TERLAMBAT' + (Number(row.mnt) > 0 ? ' ' + row.mnt + ' mnt' : '');
+  row.status = 'DISETUJUI'; row.aprOleh = oleh; row.aprWaktu = stamp; row.aprAlasan = String(alasan || '').slice(0, 200); row.upd = stamp;
+}
+
+function C_apply(D, st, ev) {
+  if (ev.t === 'S') return C_scan(D, st, ev);
+  if (ev.t === 'P') return C_pilih(D, st, ev);
+  if (ev.t === 'C') return C_catat(st, ev);
+  if (ev.t === 'M') return C_minta(st, ev);
+  if (ev.t === 'N') { // PIN izin: di HP hanya sementara; server yang memverifikasi
+    var pc = C_pinCek(st, ev);
+    if (!pc.ok) return { kind: 'ABAIKAN', msg: pc.msg };
+    C_pinOk(pc.row, '(PIN, menunggu verifikasi)', '', ev.tgl + ' ' + ev.jam);
+    return { kind: 'PIN_SEMENTARA', nama: pc.row.nama, row: pc.row };
+  }
+  return { kind: 'ABAIKAN' };
+}
+
+
+/* ---------- Penyimpanan lokal ---------- */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+const getQueue = () => LS.get('amgm_queue', []);
+const setQueue = q => LS.set('amgm_queue', q);
+const nowMs = () => Date.now() + S.offset;
+S.offset = Number(LS.get('amgm_offset', 0)) || 0;
+const DEV = (() => { let d = LS.get('amgm_dev', ''); if (!d) { d = 'HP' + Math.random().toString(36).slice(2, 6).toUpperCase(); LS.set('amgm_dev', d); } return d; })();
+
+/* ---------- API ---------- */
+function call(action, params = {}) {
+  const payload = Object.assign({ action, token: S.token }, params);
+  const LIMIT = action === 'download' ? 90000 : 25000;
+  const habis = 'Server tidak merespons (' + (LIMIT / 1000) + ' detik). Cek internet, atau antivirus/ekstensi browser yang memblokir script.google.com';
+  if (!API_URL) return Promise.reject(new Error('API_URL belum diisi di index.html'));
+  const ac = window.AbortController ? new AbortController() : null;
+  const tm = setTimeout(() => ac && ac.abort(), LIMIT);
+  return fetch(API_URL, { method: 'POST', body: JSON.stringify(payload), signal: ac ? ac.signal : undefined })
+    .then(r => r.json())
+    .catch(e => { const x = new Error(e && e.name === 'AbortError' ? habis : 'Koneksi ke server gagal. Cek internet, atau antivirus/ekstensi browser yang memblokir script.google.com'); x.net = true; throw x; })
+    .finally(() => clearTimeout(tm))
+    .then(r => new Promise((res, rej) => {
+      if (r && r.ok) return res(r.data);
+      const msg = (r && r.error) || 'Terjadi kesalahan';
+      if (msg === 'SESI_HABIS') { const x = new Error('Sesi berakhir'); x.habis = true; forceLogout('Sesi berakhir, silakan login ulang', true); return rej(x); }
+      rej(new Error(msg));
+    }));
+}
+
+/* ---------- Login sidik jari (diperiksa HP; server menyimpan token) ---------- */
+const BIO_KEY = 'amgm_bio';
+function bioLocal() { try { return JSON.parse(localStorage.getItem(BIO_KEY) || 'null'); } catch (e) { return null; } }
+function bioSet(o) { try { if (o) localStorage.setItem(BIO_KEY, JSON.stringify(o)); else localStorage.removeItem(BIO_KEY); } catch (e) {} }
+async function bioSupported() { try { return !!(window.PublicKeyCredential && navigator.credentials && PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) { return false; } }
+const b64u = buf => btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function bioCreate(user, nama) {
+  const cred = await navigator.credentials.create({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), rp: { name: 'Amigoo Absensi' },
+    user: { id: crypto.getRandomValues(new Uint8Array(16)), name: user, displayName: nama }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+    authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000, attestation: 'none' } });
+  return b64u(cred.rawId);
+}
+async function bioVerify(credId) {
+  await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type: 'public-key', id: unb64u(credId), transports: ['internal'] }], userVerification: 'required', timeout: 60000 } });
+}
+async function bioLoginUi() {
+  const b = bioLocal(); if (!b) return;
+  $('#lgErr').textContent = '';
+  try { await bioVerify(b.cred); } catch (e) { $('#lgErr').textContent = 'Sidik jari dibatalkan atau tidak cocok. Coba lagi, atau masuk dengan password.'; return; }
+  const btn = $('#bioLg'); btn.disabled = true;
+  try {
+    const d = await call('bioLogin', { username: b.u, token: b.token, dev: DEV, ingat: true });
+    S.token = d.token; S.user = d.user; saveSess(d, true); $('#lgPass').value = '';
+    startApp();
+  } catch (err) {
+    if (!err.net && /tidak berlaku|dinonaktifkan/.test(err.message)) { bioSet(null); $('#bioLg').classList.add('hidden'); }
+    $('#lgErr').textContent = err.message;
+  }
+  btn.disabled = false;
+}
+async function bioShowBtn(auto) {
+  const b = bioLocal(), btn = $('#bioLg');
+  if (!b || !(await bioSupported())) { btn.classList.add('hidden'); return; }
+  btn.textContent = '👆 Masuk dengan sidik jari (' + b.u + ')'; btn.classList.remove('hidden');
+  if (auto) bioLoginUi();
+}
+$('#bioLg').onclick = bioLoginUi;
+function saveSess(d, keep) { try { (keep ? localStorage : sessionStorage).setItem('amgm_sess', JSON.stringify(d)); } catch (e) {} }
+function loadSess() { try { return sessionStorage.getItem('amgm_sess') || localStorage.getItem('amgm_sess'); } catch (e) { return null; } }
+function clearSess() { try { sessionStorage.removeItem('amgm_sess'); localStorage.removeItem('amgm_sess'); } catch (e) {} }
+
+/* ---------- Waktu ---------- */
+const WF = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+function wita(ms) {
+  const o = {}; WF.formatToParts(new Date(ms)).forEach(p => { o[p.type] = p.value; });
+  return { tgl: `${o.year}-${o.month}-${o.day}`, jam: `${o.hour}:${o.minute}:${o.second}` };
+}
+const todayWITA = () => wita(nowMs()).tgl;
+function addDays(ymd, n) { const d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function fmtTgl(ymd) { const p = String(ymd).split('-'); return p.length === 3 ? `${p[2]}-${p[1]}-${p[0]}` : ymd; }
+function stampMs(stamp) { return Date.parse(String(stamp).replace(' ', 'T') + '+08:00'); }
+function tickClock() {
+  const d = new Date(nowMs());
+  $('#clk').textContent = wita(nowMs()).jam;
+  $('#clkDate').textContent = new Intl.DateTimeFormat('id-ID', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(d) + ' WITA';
+}
+setInterval(() => { if (S.user) tickClock(); }, 1000);
+
+/* ---------- Suara & getar ---------- */
+let AC;
+function tone(freq, dur, delay = 0, type = 'sine', vol = 0.3) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = freq; o.connect(g); g.connect(AC.destination);
+    const t = AC.currentTime + delay;
+    g.gain.setValueAtTime(vol, t); g.gain.setValueAtTime(vol, t + Math.max(0, dur - 0.05)); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.start(t); o.stop(t + dur + 0.05);
+  } catch (e) {}
+}
+const vib = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+const SND = {
+  ok: () => { tone(660, 0.12); tone(990, 0.18, 0.15); },
+  keluar: () => tone(880, 0.18),
+  telat: () => { for (let i = 0; i < 3; i++) tone(740, 0.18, i * 0.3, 'triangle', 0.4); vib([200, 100, 200]); },
+  lewat: () => { for (let i = 0; i < 6; i++) tone(i % 2 ? 520 : 880, 0.2, i * 0.25, 'square', 0.4); vib([400, 150, 400, 150, 400]); },
+  alarm2: () => { for (let i = 0; i < 8; i++) tone(1050, 0.16, i * 0.25, 'square'); vib([250, 100, 250, 100, 250]); },
+  panjang: () => { tone(420, 2.0, 0, 'square'); vib(1500); },
+  tunggu: () => { for (let i = 0; i < 4; i++) tone(660, 0.25, i * 0.45, 'sawtooth', 0.4); vib([500, 200, 500, 200, 500]); },
+  putus: () => { tone(500, 0.15); tone(700, 0.25, 0.2); vib(300); }
+};
+
+/* ---------- UI helper ---------- */
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3200); }
+function modal({ title, html, okText = 'Simpan', okClass = '', onOk, wide, noCancel }) {
+  const m = $('#modal');
+  $('#mTitle').textContent = title; $('#mBody').innerHTML = html; $('#mErr').textContent = '';
+  $('#mBox').classList.toggle('wide', !!wide);
+  const ok = $('#mOk'); ok.textContent = okText; ok.className = 'btn ' + okClass; ok.disabled = false; ok.classList.toggle('hidden', !onOk);
+  $('#mCancel').textContent = onOk ? 'Batal' : 'Tutup';
+  $('#mCancel').classList.toggle('hidden', !!noCancel);
+  m.classList.add('open');
+  const first = m.querySelector('#mBody input:not([type=checkbox]), #mBody select, #mBody textarea'); if (first && !wide) setTimeout(() => first.focus(), 50);
+  const close = () => { m.classList.remove('open'); ok.onclick = null; };
+  S.closeModal = close;
+  $('#mCancel').onclick = close;
+  ok.onclick = async () => {
+    ok.disabled = true; $('#mErr').textContent = '';
+    try { await onOk(); close(); } catch (e) { $('#mErr').textContent = e.message; ok.disabled = false; }
+  };
+}
+function applyRoles() { $$('[data-roles]').forEach(el => el.classList.toggle('hidden', !el.dataset.roles.split(',').includes(S.user.role))); }
+function initial(n) { return esc(String(n || '?').trim().charAt(0).toUpperCase()); }
+function foto(nama, cls = '') {
+  const f = S.fotos[C_norm(nama)];
+  return f ? `<img class="ph ${cls}" src="${f}" alt="">` : `<div class="ph ${cls}">${initial(nama)}</div>`;
+}
+const tick = () => new Promise(r => setTimeout(r, 30));
+function withTimeout(promise, ms, msg) { return Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))]); }
+function loadScript(src, timeout) {
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    const t = setTimeout(() => { s.remove(); rej(new Error('timeout')); }, timeout || 20000);
+    s.src = src; s.onload = () => { clearTimeout(t); res(); }; s.onerror = () => { clearTimeout(t); s.remove(); rej(new Error('gagal')); };
+    document.head.appendChild(s);
+  });
+}
+async function loadLib(urls, test, name) {
+  for (const u of urls) { if (test()) return; try { await loadScript(u, 20000); } catch (e) { /* sumber berikutnya */ } }
+  if (!test()) throw new Error('Gagal memuat library ' + name + '. Cek koneksi internet lalu coba lagi.');
+}
+
+/* ---------- Login ---------- */
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('#lgBtn'); btn.disabled = true; $('#lgErr').textContent = '';
+  try {
+    const keep = $('#lgIngat').checked;
+    const d = await call('login', { username: $('#lgUser').value, password: $('#lgPass').value, ingat: keep, dev: DEV });
+    S.token = d.token; S.user = d.user; saveSess(d, keep);
+    $('#lgPass').value = '';
+    startApp();
+  } catch (err) { $('#lgErr').textContent = err.message; }
+  btn.disabled = false;
+});
+
+function showLogin(msg, auto) {
+  $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
+  $('#lgErr').textContent = msg || ''; setTimeout(() => $('#lgUser').focus(), 50);
+  bioShowBtn(!!auto && !msg);
+}
+function forceLogout(msg, keepQueue) {
+  S.token = null; S.user = null; clearSess();
+  clearInterval(S.dashTimer); clearTimeout(S.poll); S.aOpen = false; $('#ov').classList.add('hidden');
+  stopCam(); showLogin(msg, !!keepQueue);
+}
+$('#logoutBtn').onclick = async () => {
+  if (isSec()) {
+    const n = getQueue().length;
+    if (n && !(await sync(true)) && !confirm(`Masih ada ${n} data belum terkirim. Data tetap tersimpan di HP ini dan dikirim saat login berikutnya. Tetap keluar?`)) return;
+  }
+  try { await call('logout'); } catch (e) {}
+  forceLogout('');
+};
+
+async function startApp() {
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  $('#who').textContent = `${S.user.nama} • ${S.user.role.toUpperCase()}`;
+  applyRoles(); tickClock();
+  $('#sync').classList.toggle('hidden', !isSec());
+  const t = todayWITA();
+  ['#dFrom', '#dTo', '#dlTo'].forEach(id => $(id).value = t);
+  $('#dlFrom').value = addDays(t, -6);
+  if (isSec()) { await secStart(); showTab('scan'); }
+  else showTab(S.user.role === 'admin' || isMS() ? 'dash' : 'acc');
+}
+
+/* ---------- Navigasi ---------- */
+$$('#nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+function showTab(tab) {
+  S.tab = tab;
+  $$('#nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  $$('.tab').forEach(t => t.classList.toggle('hidden', t.id !== 'tab-' + tab));
+  $('#nav').classList.toggle('hidden', isSec());
+  clearInterval(S.dashTimer);
+  if (tab === 'dash') { loadDash(); S.dashTimer = setInterval(loadDash, 30000); }
+  if (tab === 'apr') { loadApr(); S.dashTimer = setInterval(loadApr, 15000); }
+  if (tab === 'data') loadData();
+  if (tab === 'set') openSet(S.setSub || 'jadwal');
+}
+
+$('#pwBtn').onclick = async () => {
+  const m = $('#pwMsg'); m.textContent = '';
+  try { await call('changePassword', { lama: $('#pwOld').value, baru: $('#pwNew').value }); m.innerHTML = '<span style="color:var(--ok)">Password berhasil diganti</span>'; $('#pwOld').value = $('#pwNew').value = ''; }
+  catch (e) { m.innerHTML = `<span style="color:var(--bad)">${esc(e.message)}</span>`; }
+};
+</script>
+<script>
+/* ============================================================
+   LAYAR SECURITY: penyimpanan lokal, sinkron, kamera, alur scan & approval
+   ============================================================ */
+
+/* Cadangan antrean di IndexedDB (strict): scan tetap aman walau HP mati mendadak */
+const IDB = {
+  p: null,
+  open() {
+    if (!this.p) this.p = new Promise((res, rej) => {
+      try {
+        const r = indexedDB.open('amigoo_masuk', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('q', { keyPath: 'eid' });
+        r.onsuccess = () => { const db = r.result; db.onversionchange = () => { db.close(); this.p = null; }; res(db); };
+        r.onerror = () => { this.p = null; rej(r.error); };
+        setTimeout(() => { this.p = null; rej(new Error('IndexedDB tidak merespons')); }, 5000);
+      } catch (e) { this.p = null; rej(e); }
+    });
+    return this.p;
+  },
+  async tx(fn) {
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      let tx;
+      try { tx = db.transaction('q', 'readwrite', { durability: 'strict' }); } catch (e) { tx = db.transaction('q', 'readwrite'); }
+      const out = fn(tx.objectStore('q'));
+      tx.oncomplete = () => res(out && out.result);
+      tx.onerror = tx.onabort = () => rej(tx.error);
+    });
+  },
+  put(e) { return this.tx(st => { st.put(e); }).catch(() => {}); },
+  del(ids) { if (!ids.length) return Promise.resolve(); return this.tx(st => { ids.forEach(i => st.delete(i)); }).catch(() => {}); },
+  all() { return this.tx(st => st.getAll()).catch(() => []); },
+  async restore() {
+    try {
+      const saved = (await this.all()) || [];
+      const q = getQueue(), have = new Set(q.map(e => e.eid));
+      const miss = saved.filter(e => !have.has(e.eid));
+      if (miss.length) { setQueue(q.concat(miss)); toast(`${miss.length} data dipulihkan dari cadangan`); }
+    } catch (e) {}
+  }
+};
+
+/* Sesi halaman: jam scan dikoreksi server walau jam HP salah */
+let PAGE = Math.random().toString(36).slice(2, 10);
+let lastWall = Date.now(), lastMono = performance.now();
+setInterval(() => {
+  const w = Date.now(), m = performance.now();
+  if (Math.abs((w - lastWall) - (m - lastMono)) > 30000) PAGE = Math.random().toString(36).slice(2, 10);
+  lastWall = w; lastMono = m;
+}, 5000);
+
+function checkWarnings() {
+  const msgs = [];
+  if (S.blocked) msgs.push('⚠ Aplikasi ini sudah terbuka di tab lain pada HP ini. Scan di tab ini dinonaktifkan — tutup tab ini.');
+  if (isSec() && Math.abs(S.offset) > 120000) {
+    const mnt = Math.round(Math.abs(S.offset) / 60000);
+    msgs.push(`⚠ Jam HP ${S.offset > 0 ? 'terlambat' : 'terlalu cepat'} ${mnt} menit dari jam server. Aplikasi memakai jam server, tetapi segera perbaiki jam HP (Pengaturan → Tanggal & waktu → otomatis).`);
+  }
+  const el = $('#warn'); el.innerHTML = msgs.map(esc).join('<br>'); el.classList.toggle('hidden', !msgs.length);
+}
+try {
+  const bc = new BroadcastChannel('amigoo_masuk_tab');
+  bc.onmessage = ev => { if (ev.data === 'hello') bc.postMessage('here'); else if (ev.data === 'here' && !S.blocked) { S.blocked = true; checkWarnings(); } };
+  bc.postMessage('hello');
+} catch (e) {}
+
+/* ---------- Data lokal ---------- */
+function buildD() {
+  const b = S.boot, kmap = {};
+  (b.karyawan || []).forEach(k => { kmap[C_norm(k.nama)] = k; });
+  S.D = { set: b.set, kmap: kmap, libur: b.libur || {}, piket: b.piket || {}, izin: b.izin || [] };
+}
+function evT(e) { const w = wita(e.ts); return Object.assign({}, e, { tgl: w.tgl, jam: w.jam }); }
+function rebuildLocal() {
+  const b = S.boot; if (!b || !S.D) return;
+  const L = { tgl: b.tgl, rows: JSON.parse(JSON.stringify(b.rows || [])), last: Object.assign({}, b.last || {}) };
+  getQueue().map(evT).filter(e => e.tgl === b.tgl).sort((a, c) => a.ts - c.ts).forEach(e => C_apply(S.D, L, e));
+  S.L = L;
+}
+function applyBootFull(d) {
+  const keep = {}; ['karyawan', 'set', 'libur', 'piket', 'izin', 'petugas', 'jadwal', 'fotoVer', 'rows', 'last', 'tgl', 'serverNow', 'izinHariIni', 'izinKeluarHariIni'].forEach(k => { keep[k] = d[k]; });
+  S.boot = keep; LS.set('amgm_boot', keep); buildD(); rebuildLocal();
+}
+function applyLite(d) {
+  if (!S.boot) return;
+  S.boot.rows = d.rows; S.boot.last = d.last; S.boot.tgl = d.tgl; S.boot.serverNow = d.serverNow; S.boot.izinHariIni = d.izinHariIni || []; S.boot.izinKeluarHariIni = d.izinKeluarHariIni || []; rebuildLocal();
+}
+const findRow = id => (S.L ? S.L.rows : []).find(r => r.id === id);
+
+/* ---------- Antrean & sinkron ---------- */
+function mkEv(t, extra) {
+  return Object.assign({ t: t, eid: Date.now().toString(36) + Math.random().toString(36).slice(2, 7) + DEV, ts: nowMs(), wall: Date.now(), sess: PAGE,
+    by: S.user.username, pet: S.pet ? S.pet.p : '', p1: S.pet ? S.pet.a : '', p2: S.pet ? S.pet.b : '' }, extra || {});
+}
+function pushEvent(e) {
+  const q = getQueue(); q.push(e);
+  const ok = setQueue(q);
+  IDB.put(e);
+  if (!ok) toast('Penyimpanan HP penuh/tidak tersedia, mengirim langsung…');
+  badge(); quickSync(ok ? 2500 : 0);
+  return e;
+}
+function applyEvLocal(ev) {
+  const e = evT(ev);
+  if (!S.L || S.L.tgl !== e.tgl) { S.L = { tgl: e.tgl, rows: [], last: {} }; }
+  return C_apply(S.D, S.L, e);
+}
+
+async function sync(manual, full) {
+  if (!S.token) return false;
+  if (S.syncing) return S.syncing;
+  badge('proses');
+  S.syncing = (async () => {
+    try {
+      const batch = getQueue().slice(0, 300), t0 = Date.now();
+      const needFull = full || !S.boot || !S.boot.karyawan || Date.now() - S.lastFull > 300000;
+      const d = await call('syncScans', { events: batch, clientNow: t0, sess: PAGE, full: needFull });
+      S.offset = d.serverNow - Math.round((t0 + Date.now()) / 2); LS.set('amgm_offset', S.offset);
+      const done = new Set(d.accepted);
+      setQueue(getQueue().filter(e => !done.has(e.eid))); IDB.del(d.accepted);
+      S.online = true; S.lastSync = Date.now();
+      if (needFull) { applyBootFull(d); S.lastFull = Date.now(); } else applyLite(d);
+      handleTokens(d.tokens || {});
+      handlePin(d.pinRes || {});
+      detectChanges();
+      if (d.fotoVer !== undefined) loadFotos(d.fotoVer);
+      if (d.aktif === false) { setTimeout(() => forceLogout('Akun Security dipindahkan ke perangkat lain. Data scan Anda sudah terkirim.'), 100); }
+      if (manual) toast('Sinkron berhasil');
+      return true;
+    } catch (e) {
+      if (!e.habis) { S.online = false; S.lastFail = Date.now(); }
+      if (manual) toast('Sinkron gagal: ' + e.message + '. Data tetap aman di HP ini.');
+      return false;
+    }
+  })();
+  const r = await S.syncing;
+  S.syncing = null; badge(); checkWarnings(); renderFeed(); schedulePoll();
+  if (r && getQueue().length) quickSync(getQueue().length >= 300 ? 500 : 2500);
+  return r;
+}
+function quickSync(delay) {
+  if (S.online === false && Date.now() - S.lastFail < 15000 && delay) return;
+  clearTimeout(S.quick); S.quick = setTimeout(() => sync(false), delay || 0);
+}
+function schedulePoll() {
+  clearTimeout(S.poll);
+  if (!S.token || !isSec()) return;
+  const pending = S.L && S.L.rows.some(r => r.status === 'MENUNGGU');
+  S.poll = setTimeout(() => sync(false), pending ? 8000 : 45000);
+}
+function badge(state) {
+  const el = $('#sync'), n = getQueue().length;
+  let cls = 'ok', txt;
+  if (state === 'proses') { cls = 'pend'; txt = '⟳ Mengirim…'; }
+  else if (S.online === false) { cls = 'bad'; txt = `● Offline • ${n} data menunggu`; }
+  else if (n) { cls = 'pend'; txt = `● ${n} data menunggu kirim`; }
+  else txt = S.lastSync ? `● Tersinkron ${wita(S.lastSync + S.offset).jam.slice(0, 5)}` : '● Memuat…';
+  el.className = 'sync ' + cls; el.textContent = txt;
+}
+$('#sync').onclick = () => sync(true);
+window.addEventListener('online', () => sync(false));
+
+/* Foto karyawan: disimpan di HP agar tetap tampil saat offline */
+async function loadFotos(ver) {
+  try {
+    const cached = LS.get('amgm_fotover', '');
+    if (!Object.keys(S.fotos).length) { const c = await idbMeta('fotos'); if (c) S.fotos = c; }
+    if (cached === ver && Object.keys(S.fotos).length) return;
+    if (S.fotoLoading) return; S.fotoLoading = true;
+    const d = await call('fotos', { ver: cached });
+    S.fotoLoading = false;
+    if (d.same) return;
+    S.fotos = d.list || {}; LS.set('amgm_fotover', d.ver); idbMeta('fotos', S.fotos);
+  } catch (e) { S.fotoLoading = false; }
+}
+function idbMeta(key, val) {
+  return new Promise(res => {
+    try {
+      const r = indexedDB.open('amigoo_masuk_meta', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('m');
+      r.onerror = () => res(null);
+      r.onsuccess = () => {
+        const db = r.result;
+        if (val === undefined) { const g = db.transaction('m').objectStore('m').get(key); g.onsuccess = () => res(g.result || null); g.onerror = () => res(null); }
+        else { const tx = db.transaction('m', 'readwrite'); tx.objectStore('m').put(val, key); tx.oncomplete = () => res(true); tx.onerror = () => res(null); }
+      };
+    } catch (e) { res(null); }
+  });
+}
+
+/* ---------- Petugas ---------- */
+function renderPet() {
+  const p = S.pet;
+  $('#petTxt').innerHTML = p ? `<b>Pencatat:</b> ${esc(p.p)}<br><b>Pemeriksa:</b> ${esc(p.a)} &amp; ${esc(p.b)}` : '<b style="color:var(--bad)">Petugas belum dipilih</b>';
+}
+function openGate() {
+  return new Promise(res => {
+    const list = (S.boot && S.boot.petugas) || [], cur = S.pet || {};
+    const opt = v => '<option value="">— pilih —</option>' + list.map(n => `<option ${n === v ? 'selected' : ''}>${esc(n)}</option>`).join('');
+    $('#gP').innerHTML = opt(cur.p); $('#gA').innerHTML = opt(cur.a); $('#gB').innerHTML = opt(cur.b);
+    $('#gErr').textContent = list.length ? '' : 'Daftar petugas masih kosong. Minta Manager mengisinya di Pengaturan → Petugas Security.';
+    $('#gate').classList.add('open');
+    $('#gOk').onclick = () => {
+      const p = $('#gP').value, a = $('#gA').value, b = $('#gB').value;
+      if (!p || !a || !b) { $('#gErr').textContent = 'Pilih ketiga petugas'; return; }
+      if (new Set([p, a, b]).size < 3) { $('#gErr').textContent = 'Ketiga petugas harus orang yang berbeda'; return; }
+      S.pet = { tgl: todayWITA(), p: p, a: a, b: b }; LS.set('amgm_pet', S.pet);
+      $('#gate').classList.remove('open'); renderPet(); res();
+    };
+  });
+}
+$('#petBtn').onclick = () => openGate();
+$('#lapBtn').onclick = () => openLaporan();
+$('#bioBtn').onclick = async () => {
+  if (!(await bioSupported())) { modal({ title: 'Login sidik jari', html: '<p>HP ini belum punya sidik jari/wajah/kunci layar yang bisa dipakai browser. Aktifkan kunci layar atau sidik jari di Pengaturan HP, lalu coba lagi.</p>', noCancel: true, okText: 'Tutup' }); return; }
+  let me; try { me = await call('me'); } catch (e) { toast('Perlu internet untuk mengatur sidik jari'); return; }
+  const lk = bioLocal(), aktif = me.bio && lk && lk.u === S.user.username;
+  if (aktif) {
+    modal({ title: 'Login sidik jari', okText: 'Nonaktifkan', okClass: 'warn',
+      html: '<p>✅ <b>Aktif</b> di HP ini. Saat membuka aplikasi dan sesi sudah berakhir, cukup tempelkan jari. Yang bisa dipakai: semua sidik jari/wajah yang terdaftar di HP ini.</p><p class="muted">Menonaktifkan hanya mematikan di HP ini. Login password tetap bisa dipakai.</p>',
+      onOk: async () => { try { await call('bioNonaktif'); } catch (e) { if (e.net) throw e; } bioSet(null); toast('Login sidik jari dinonaktifkan'); } });
+  } else {
+    modal({ title: 'Aktifkan login sidik jari', okText: 'Aktifkan',
+      html: `<p>Setelah aktif, di layar login muncul tombol <b>Masuk dengan sidik jari</b>. Sidik jari/wajah diperiksa oleh HP; aplikasi tidak menyimpannya. ${me.bio ? '<br><b>Catatan:</b> aktivasi di HP ini menggantikan HP sebelumnya.' : ''}</p>
+        <label>Password akun ${esc(S.user.username)} (konfirmasi)</label><input id="bioPw" type="password" autocomplete="off">`,
+      onOk: async () => {
+        const pw = $('#bioPw').value; if (!pw) throw new Error('Isi password untuk konfirmasi');
+        let cred;
+        try { cred = await bioCreate(S.user.username, S.user.nama); } catch (e) { throw new Error('Pendaftaran sidik jari dibatalkan atau gagal. Pastikan HP punya sidik jari/kunci layar.'); }
+        const d = await call('bioAktif', { password: pw, label: (navigator.userAgent.match(/\(([^)]+)\)/) || ['', ''])[1] });
+        bioSet({ u: S.user.username, cred: cred, token: d.token }); toast('Login sidik jari aktif');
+      } });
+  }
+};
+
+/* ---------- Kamera & pembaca QR ---------- */
+const modalOpen = () => $('#modal').classList.contains('open') || $('#gate').classList.contains('open');
+S.facing = LS.get('amgm_facing', 'environment') === 'user' ? 'user' : 'environment';
+function flipCam() {
+  S.facing = S.facing === 'user' ? 'environment' : 'user';
+  LS.set('amgm_facing', S.facing);
+  toast(S.facing === 'user' ? 'Memakai kamera depan' : 'Memakai kamera belakang');
+  startCam();
+}
+$('#camFlip').onclick = flipCam;
+async function startCam() {
+  if (!isSec()) return;
+  stopCam();
+  const msg = $('#camMsg');
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Browser tidak mendukung kamera (harus HTTPS dan Chrome)');
+    S.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: S.facing }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+    const v = $('#cam'); v.srcObject = S.stream; await v.play().catch(() => {});
+    msg.classList.add('hidden'); S.camOn = true; initDetector(); loopCam(); wake();
+  } catch (e) {
+    msg.classList.remove('hidden');
+    msg.innerHTML = `<div>Kamera tidak bisa dibuka<br><small>${esc(e.message)}</small><br><small>Izinkan akses kamera untuk situs ini di Chrome.</small><br><br><button class="btn" id="camRetry">Coba lagi</button></div>`;
+    $('#camRetry').onclick = startCam;
+  }
+}
+function stopCam() { S.camOn = false; if (S.stream) { S.stream.getTracks().forEach(t => t.stop()); S.stream = null; } }
+async function initDetector() {
+  if (S.det !== undefined) return;
+  S.det = null;
+  try { if ('BarcodeDetector' in window) { const f = await BarcodeDetector.getSupportedFormats(); if (f.includes('qr_code')) S.det = new BarcodeDetector({ formats: ['qr_code'] }); } } catch (e) {}
+  if (!S.det) loadLib(['https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js', 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', 'https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'], () => window.jsQR, 'pembaca QR').catch(e => toast(e.message));
+}
+async function loopCam() {
+  if (!S.camOn) return;
+  const v = $('#cam');
+  try {
+    if (v.readyState >= 2 && v.videoWidth && !S.camBusy) {
+      S.camBusy = true; let code = '';
+      if (S.det) { const r = await S.det.detect(v); if (r.length) code = r[0].rawValue; }
+      else if (window.jsQR) {
+        const w = Math.min(640, v.videoWidth), h = Math.round(w * v.videoHeight / v.videoWidth);
+        const c = S.cv || (S.cv = document.createElement('canvas')); c.width = w; c.height = h;
+        const cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(v, 0, 0, w, h);
+        const r = jsQR(cx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' }); if (r) code = r.data;
+      }
+      S.camBusy = false;
+      if (code) onCode(code);
+    }
+  } catch (e) { S.camBusy = false; }
+  setTimeout(loopCam, 110);
+}
+/* Kartu yang terus terlihat kamera dianggap SATU kali scan; scan ulang baru dihitung setelah kartu sempat dijauhkan */
+function onCode(code) {
+  const now = performance.now(), same = code === S.camLast && now - S.camSeen < 1500;
+  S.camSeen = now;
+  if (same) return;
+  S.camLast = code;
+  if (S.aOpen || modalOpen()) return;
+  handleQr(code);
+}
+async function wake() { try { if ('wakeLock' in navigator) S.wl = await navigator.wakeLock.request('screen'); } catch (e) {} }
+document.addEventListener('visibilitychange', () => {
+  if (!isSec()) return;
+  if (document.visibilityState === 'visible') { startCam(); sync(false); } else stopCam();
+});
+
+/* ---------- Peringatan layar penuh ---------- */
+function ov(cls, html) {
+  $('#ov').className = 'ov ' + cls; $('#ovBox').innerHTML = html; $('#ov').scrollTop = 0;
+  S.aOpen = true;
+  if (document.activeElement) document.activeElement.blur();
+  const bs = $$('#ovBox .ovb[data-lock]'); bs.forEach(b => { b.disabled = true; });
+  setTimeout(() => bs.forEach(b => { b.disabled = false; }), 800);
+}
+function closeOv() { S.aOpen = false; S.camSeen = performance.now(); $('#ov').className = 'ov hidden'; }
+$('#ovBox').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+  const a = b.dataset.a, id = b.dataset.id;
+  closeOv();
+  if (a === 'minta') openMinta(id);
+  else if (a === 'ingat') ingatkan(id);
+  else if (a === 'wa') openWA(id);
+  else if (a === 'pin') openPin(id);
+  else if (a === 'pulang') doPilih('PULANG');
+  else if (a === 'izin') { if (S.choosingSp) doPilih('IZIN', ''); else openIzin(); }
+  else if (a === 'temuan') openTemuan(id);
+  else S.choosing = false;
+});
+function btn(a, label, o = {}) { return `<button class="ovb ${o.sec ? 'sec' : ''} ${o.big ? 'big' : ''}" data-lock="1" data-a="${a}" ${o.id ? `data-id="${esc(o.id)}"` : ''}>${label}</button>`; }
+function ovHtml(o) {
+  return (o.nama ? foto(o.nama, 'xl') : '') + `<div class="ov-title">${o.title}</div>` + (o.sub ? `<div class="ov-sub">${o.sub}</div>` : '') +
+    (o.nama ? `<div><div class="ov-name">${esc(o.nama)}</div></div>` : '') + (o.info ? `<div class="ov-info">${o.info}</div>` : '') + (o.btns || btn('ok', 'OK', { big: true }));
+}
+
+/* ---------- Alur scan ---------- */
+S.eph = [];
+function ephem(cls, nama, tag, text) { S.eph.unshift({ jam: wita(nowMs()).jam, cls, nama, tag, text }); S.eph = S.eph.slice(0, 30); renderFeed(); }
+function setResult(cls, big, sub, note, nama, extra) {
+  $('#result').className = 'result ' + cls;
+  $('#result').innerHTML = (nama ? foto(nama) : '') + `<div class="r-big">${big}</div><div class="r-sub">${sub || ''}</div><div class="r-note">${note || ''}</div>${extra || ''}`;
+}
+$('#result').addEventListener('click', e => { const b = e.target.closest('[data-temuan]'); if (b) openTemuan(b.dataset.temuan); });
+const temuanBtn = id => `<div style="margin-top:8px"><button class="btn ghost sm" data-temuan="${esc(id)}">⚠ Ada temuan pemeriksaan</button></div>`;
+
+function handleQr(raw) {
+  if (!isSec() || S.aOpen) return;
+  if (S.blocked) { SND.alarm2(); ov('tolak', ovHtml({ title: 'TAB GANDA', info: 'Aplikasi terbuka di tab lain. Tutup tab ini.' })); return; }
+  if (!S.D) { toast('Data karyawan belum dimuat. Pastikan internet tersambung.'); return; }
+  if (!S.pet || S.pet.tgl !== todayWITA()) { openGate(); return; }
+  const ev = mkEv('S', { qr: String(raw).trim().slice(0, 80) });
+  pushEvent(ev);
+  showScan(applyEvLocal(ev), ev);
+}
+
+function showScan(res, ev) {
+  const jam = wita(ev.ts).jam, hm = jam.slice(0, 5), jd = S.boot.jadwal || {};
+  switch (res.kind) {
+    case 'ABAIKAN': return;
+    case 'TOLAK': {
+      const m = res.msg;
+      const title = /terdaftar|Format/.test(m) ? 'DATA TIDAK TERDAFTAR' : /nonaktif/.test(m) ? 'KARYAWAN TIDAK AKTIF' : 'KARTU TIDAK BERLAKU';
+      SND.panjang();
+      ov('tolak', ovHtml({ title, sub: 'HUBUNGI SUPERVISOR', nama: res.nama, info: res.nama ? esc(m) : 'Kode yang di-scan bukan QR karyawan Amigoo' }));
+      setResult('bad', 'DITOLAK', esc(m), 'Tidak tercatat sebagai absen', res.nama);
+      ephem('bad', res.nama || '?', 'DITOLAK', esc(m)); return;
+    }
+    case 'GANDA': {
+      const st = { BELUM: '', DI_DALAM: 'Sudah tercatat MASUK' }[res.state] || 'Sudah tercatat';
+      SND.alarm2();
+      ov('ganda', ovHtml({ title: 'QR CODE SUDAH TERINPUT', sub: 'CUKUP SCAN 1X SAJA', nama: res.nama, info: `Scan sebelumnya pukul ${res.jam.slice(0, 5)}. ${st} ✔` }));
+      ephem('warn', res.nama, 'SCAN GANDA', 'Scan ganda diabaikan'); return;
+    }
+    case 'MASUK_OK':
+      SND.ok(); setResult('ok', esc(res.nama), `MASUK ${hm} ✔`, 'TEPAT WAKTU', res.nama, temuanBtn(res.row.id));
+      renderFeed(); return;
+    case 'MASUK_SP':
+      SND.ok(); setResult('ok', esc(res.nama), `MASUK ${hm} ✔`, 'SALES PROMOTION', res.nama, temuanBtn(res.row.id));
+      renderFeed(); return;
+    case 'MASUK_TERLAMBAT':
+      SND.telat();
+      ov('telat', ovHtml({ title: `TERLAMBAT ${res.mnt} MENIT`, nama: res.nama, info: `Masuk tercatat pukul <b>${hm}</b> (jam masuk ${esc(jd.masuk || '')}). Masih dalam toleransi, diizinkan masuk.` + izinNote(res.nama),
+        btns: btn('ok', 'OK — MASUK (TERLAMBAT)', { big: true }) + btn('pin', 'ADA PIN IZIN', { id: res.row.id, sec: true }) }));
+      setResult('warn', esc(res.nama), `MASUK ${hm} • TERLAMBAT ${res.mnt} mnt`, 'Dalam toleransi', res.nama, temuanBtn(res.row.id));
+      renderFeed(); return;
+    case 'PERLU': {
+      const tt = res.row.ket.indexOf('TIDAK TERJADWAL') === 0, ped = res.row.jenis !== 'MASUK';
+      SND.lewat();
+      ov('lewat', ovHtml({ title: ped ? esc(res.row.ket) : tt ? 'TIDAK TERJADWAL HARI INI' : 'LEWAT BATAS TOLERANSI',
+        sub: 'DITAHAN — BELUM BOLEH ' + (ped ? (res.row.jenis === 'PULANG' ? 'PULANG' : 'KELUAR') : 'MASUK'), nama: res.nama,
+        info: `${esc(res.row.ket)} • scan pukul ${esc(res.row.jam.slice(0, 5))}<br>Pastikan ada <b>izin tertulis (chat WA)</b> sebelum meminta approval.` + (res.row.jenis === 'MASUK' ? izinNote(res.nama) : ''),
+        btns: btn('minta', 'MINTA APPROVAL', { id: res.row.id, big: true }) + (res.row.jenis === 'MASUK' ? btn('pin', 'ADA PIN IZIN', { id: res.row.id, sec: true }) : '') + btn('ok', 'TUTUP', { sec: true }) }));
+      setResult('bad', esc(res.nama), 'DITAHAN — ' + esc(res.row.ket), 'Butuh approval supervisor/manager', res.nama);
+      renderFeed(); return;
+    }
+    case 'MENUNGGU': {
+      const w = res.row.minta ? Math.max(0, Math.floor((nowMs() - stampMs(res.row.minta)) / 60000)) : 0;
+      SND.putus();
+      ov('wait', ovHtml({ title: 'MENUNGGU APPROVAL', nama: res.nama, info: `${esc(res.row.jenis === 'MASUK' ? res.row.ket : res.row.ket + (res.row.alasan ? ' (' + res.row.alasan + ')' : ''))}<br>Diminta ${w} menit lalu.`,
+        btns: btn('ingat', 'INGATKAN LAGI', { id: res.row.id, big: true }) + btn('wa', 'KIRIM ULANG LINK WA', { id: res.row.id, sec: true }) + (res.row.jenis === 'MASUK' ? btn('pin', 'ADA PIN IZIN', { id: res.row.id, sec: true }) : '') + btn('ok', 'TUTUP', { sec: true }) }));
+      return;
+    }
+    case 'DITOLAK_FINAL':
+      SND.panjang();
+      ov('tolak', ovHtml({ title: 'DITOLAK — MANGKIR', sub: 'KARYAWAN TIDAK BOLEH MASUK', nama: res.nama,
+        info: res.row.aprOleh ? `Ditolak oleh <b>${esc(res.row.aprOleh)}</b>${res.row.aprAlasan ? ': ' + esc(res.row.aprAlasan) : ''}` : esc(res.row.ket) }));
+      ephem('bad', res.nama, 'DITOLAK', 'Scan ulang, status tetap mangkir'); return;
+    case 'PILIH':
+      S.choosing = res.nama; S.choosingSp = !!res.sp; SND.keluar();
+      ov('pilih', ovHtml({ title: 'SUDAH MASUK', nama: res.nama, info: `Masuk pukul ${esc(res.masuk.jam.slice(0, 5))}. Pilih tindakan:`,
+        btns: btn('pulang', 'PULANG', { big: true }) + btn('izin', 'IZIN KELUAR', { big: true }) + btn('ok', 'BATAL', { sec: true }) }));
+      return;
+    case 'KEMBALI':
+      SND.ok(); setResult('info', esc(res.nama), `SUDAH KEMBALI ${hm} ↩`, `Izin keluar ${res.mnt} menit`, res.nama, temuanBtn(res.row.id));
+      renderFeed(); return;
+    case 'SUDAH_PULANG':
+      SND.panjang();
+      ov('tolak', ovHtml({ title: 'SUDAH PULANG', nama: res.nama, info: `Pulang tercatat pukul ${esc(res.row.jam.slice(0, 5))}. Hubungi supervisor jika perlu masuk lagi.` }));
+      ephem('bad', res.nama, 'SUDAH PULANG', 'Scan setelah pulang'); return;
+  }
+}
+
+function doPilih(pilih, alasan) {
+  const nama = S.choosing; S.choosing = false;
+  if (!nama) return null;
+  const ev = mkEv('P', { nama: nama, pilih: pilih, alasan: alasan || '' });
+  pushEvent(ev);
+  const res = applyEvLocal(ev), hm = wita(ev.ts).jam.slice(0, 5);
+  if (res.kind === 'IZIN_OK') { SND.keluar(); setResult('info', esc(res.nama), `KELUAR ${hm} ➜`, 'Sales Promotion, scan lagi saat kembali', res.nama, temuanBtn(res.row.id)); }
+  else if (res.kind === 'PULANG_OK') { SND.ok(); setResult('info', esc(res.nama), `PULANG ${hm} ✔`, res.sp ? 'Sales Promotion' : 'Pulang normal', res.nama, temuanBtn(res.row.id)); }
+  else if (res.kind === 'PULANG_CEPAT') {
+    SND.lewat();
+    ov('lewat', ovHtml({ title: esc(res.row.ket), sub: 'DITAHAN — BELUM BOLEH PULANG', nama: res.nama, info: 'Butuh approval supervisor/manager. Pastikan ada izin tertulis (chat WA).',
+      btns: btn('minta', 'MINTA APPROVAL', { id: res.row.id, big: true }) + btn('ok', 'BATAL', { sec: true }) }));
+    setResult('bad', esc(res.nama), 'DITAHAN — ' + esc(res.row.ket), 'Butuh approval', res.nama);
+  } else if (res.kind === 'ABAIKAN') toast('Status karyawan sudah berubah, silakan scan ulang');
+  renderFeed();
+  return res;
+}
+
+const ALASAN_IZIN = ['Ke bank', 'Tukar uang kecil', 'Urusan pribadi', 'Dinas / antar barang', 'Berobat'];
+function openIzin() {
+  const nama = S.choosing; if (!nama) return;
+  let rowId = null;
+  const punya = ((S.boot && S.boot.izinKeluarHariIni) || []).some(n => C_norm(n) === C_norm(nama));
+  modal({ title: 'Izin keluar — ' + nama, okText: 'Lanjut', okClass: 'warn',
+    html: `${punya ? '<div style="background:#eaf2ff;border:1px solid #b6d0ff;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:14px"><b>✔ Karyawan ini punya IZIN KELUAR dari supervisor/manager.</b> Minta PIN-nya.</div>' : ''}
+      <label>PIN izin keluar (jika sudah diizinkan sebelumnya)</label><input id="izP" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" style="font-size:28px;letter-spacing:10px;text-align:center" placeholder="••••">
+      <p class="muted" style="margin:4px 0 10px">Ada PIN: isi PIN saja, tidak perlu minta approval. Izin mendadak (tanpa PIN): kosongkan PIN, isi alasan lalu minta approval.</p>
+      <label>Alasan (wajib bila tanpa PIN)</label><input id="izA" placeholder="Pilih atau ketik alasan"><div class="reasons">${ALASAN_IZIN.map(a => `<button type="button" class="chip" data-r="${esc(a)}">${esc(a)}</button>`).join('')}</div>
+      <label class="chk"><input type="checkbox" id="izC"> <span>Tanpa PIN: saya sudah memeriksa <b>izin tertulis</b> (chat WA) untuk keluar ini</span></label>`,
+    onOk: async () => {
+      const pin = $('#izP').value.trim(), al = $('#izA').value.trim();
+      if (pin) { if (!/^\d{4}$/.test(pin)) throw new Error('PIN harus 4 angka'); }
+      else {
+        if (!al) throw new Error('Alasan wajib diisi');
+        if (!$('#izC').checked) throw new Error('Centang dulu: izin tertulis sudah diperiksa');
+      }
+      if (!rowId) {
+        S.choosing = nama;
+        const r = doPilih('IZIN', al);
+        if (!r || r.kind !== 'IZIN') throw new Error('Status karyawan sudah berubah, scan ulang');
+        rowId = r.row.id;
+      }
+      if (!pin) { requestApproval(rowId, al); S.choosing = false; return; }
+      const { ev, res } = await kirimPin(rowId, nama, pin);
+      S.choosing = false;
+      if (res) {
+        if (!res.ok) { if (res.sudah) return; throw new Error(res.msg + ' (atau kosongkan PIN lalu minta approval)'); }
+        SND.ok(); setTimeout(() => ov('sukses', ovHtml({ title: 'IZIN KELUAR DITERIMA', sub: 'BOLEH KELUAR', nama: nama, info: `Izin dari <b>${esc(res.oleh)}</b>: ${esc(res.alasan)}` })), 60);
+        renderFeed(); return;
+      }
+      applyEvLocal(ev); renderFeed();
+      SND.keluar(); setTimeout(() => ov('wait', ovHtml({ title: 'PIN DISIMPAN', sub: 'DIVERIFIKASI SAAT ONLINE', nama: nama, info: 'Internet belum tersambung. Karyawan boleh keluar; PIN diperiksa server begitu online.' })), 60);
+    } });
+  $$('#mBody [data-r]').forEach(b => b.onclick = () => { $('#izA').value = b.dataset.r; });
+  $('#mCancel').onclick = () => { S.closeModal(); S.choosing = false; };
+}
+/* Kirim PIN ke server dan tunggu jawabannya (null = offline, diterima sementara) */
+async function kirimPin(id, nama, pin) {
+  const ev = mkEv('N', { target: id, pin: pin });
+  S.pinWait[ev.eid] = { nama: nama, id: id }; LS.set('amgm_pinwait', S.pinWait); S.pinOwn[id] = true;
+  pushEvent(ev);
+  $('#mErr').textContent = 'Memeriksa PIN…';
+  for (let i = 0; i < 3 && !S.pinRes[ev.eid]; i++) { const okS = await sync(false); if (S.pinRes[ev.eid] || !okS) break; if (!getQueue().some(e => e.eid === ev.eid)) break; }
+  const res = S.pinRes[ev.eid] || null;
+  if (res) { delete S.pinRes[ev.eid]; delete S.pinWait[ev.eid]; LS.set('amgm_pinwait', S.pinWait); if (!res.ok) S.pinOwn[id] = false; }
+  return { ev: ev, res: res };
+}
+
+function openMinta(id) {
+  const r = findRow(id); if (!r) return toast('Data tidak ditemukan');
+  const wajib = r.jenis !== 'MASUK';
+  modal({ title: 'Minta approval', okText: 'Minta Approval', okClass: 'warn',
+    html: `<div style="display:flex;gap:12px;align-items:center">${foto(r.nama)}<div><b style="font-size:18px">${esc(r.nama)}</b><br><span class="muted">${esc(r.jenis)} • ${esc(r.ket)} • pukul ${esc(r.jam.slice(0, 5))}</span></div></div>
+      <label>Alasan / keterangan ${wajib ? '(wajib)' : '(opsional)'}</label><input id="mnA" value="${esc(r.alasan || '')}" placeholder="${wajib ? 'mis. anak sakit, izin pulang via WA' : 'mis. izin terlambat via WA, ban bocor'}">
+      <label class="chk"><input type="checkbox" id="mnC"> <span>Saya sudah memeriksa <b>izin tertulis</b> (chat WA) dari karyawan / atasan</span></label>`,
+    onOk: async () => {
+      const al = $('#mnA').value.trim();
+      if (wajib && !al) throw new Error('Alasan wajib diisi');
+      if (!$('#mnC').checked) throw new Error('Centang dulu: izin tertulis sudah diperiksa');
+      requestApproval(id, al);
+    } });
+}
+function requestApproval(rowId, alasan) {
+  const ev = mkEv('M', { target: rowId, alasan: alasan || '', tertulis: true });
+  const mq = LS.get('amgm_mq', {}); mq[ev.eid] = rowId; LS.set('amgm_mq', mq);
+  S.awaitWA[ev.eid] = rowId;
+  pushEvent(ev); applyEvLocal(ev); renderFeed(); quickSync(0);
+  toast('Permintaan approval dikirim ke sistem…');
+}
+
+function openTemuan(id) {
+  modal({ title: 'Temuan pemeriksaan', okText: 'Simpan temuan', okClass: 'warn',
+    html: '<label>Catatan temuan (kendaraan / barang bawaan)</label><textarea id="tmC" rows="3" placeholder="mis. membawa kardus tanpa nota"></textarea>',
+    onOk: async () => {
+      const c = $('#tmC').value.trim(); if (!c) throw new Error('Isi catatan temuan');
+      const ev = mkEv('C', { target: id, pem: 'TEMUAN', pemCat: c });
+      pushEvent(ev); applyEvLocal(ev); renderFeed(); toast('Temuan tersimpan');
+    } });
+}
+
+/* ---------- Link approval via WhatsApp ---------- */
+const JENIS_TXT = { MASUK: 'Masuk', 'IZIN KELUAR': 'Izin keluar', PULANG: 'Pulang cepat' };
+function handleTokens(map) {
+  const tk = LS.get('amgm_tok', {}), mq = LS.get('amgm_mq', {});
+  Object.keys(map).forEach(eid => {
+    const rowId = mq[eid] || S.awaitWA[eid]; if (!rowId) return;
+    tk[rowId] = { tokens: map[eid], ts: Date.now(), sent: (tk[rowId] && tk[rowId].sent) || {} };
+    if (S.awaitWA[eid]) { S.waQueue = (S.waQueue || []).concat([rowId]); delete S.awaitWA[eid]; }
+  });
+  // buang catatan lama (> 3 hari)
+  Object.keys(tk).forEach(k => { if (Date.now() - tk[k].ts > 3 * 86400000) delete tk[k]; });
+  LS.set('amgm_tok', tk);
+  maybeShowWA();
+}
+function maybeShowWA() {
+  if (!S.waQueue || !S.waQueue.length || S.aOpen || modalOpen()) return;
+  openWA(S.waQueue.shift());
+}
+setInterval(maybeShowWA, 1500);
+
+function waLink(r, t, remind) {
+  const link = location.href.split('#')[0] + '#a=' + t.token;
+  const txt = `${remind ? '*PENGINGAT* ' : ''}*Permintaan approval ${JENIS_TXT[r.jenis] || r.jenis}*\nKaryawan: *${r.nama}*\n${r.ket} • pukul ${r.jam.slice(0, 5)}${r.alasan ? '\nAlasan: ' + r.alasan : ''}\nSecurity: ${r.pet || '-'}\n\nSetujui / Tolak:\n${link}`;
+  return 'https://wa.me/' + t.wa + '?text=' + encodeURIComponent(txt);
+}
+function openWA(rowId, remind) {
+  const r = findRow(rowId), tk = (LS.get('amgm_tok', {}))[rowId];
+  if (!r) return toast('Data tidak ditemukan');
+  if (!tk || !tk.tokens.length) return toast(S.online === false ? 'Belum ada koneksi. Link dibuat saat HP online.' : 'Link belum siap. Tunggu sebentar lalu coba lagi.');
+  const html = `<p style="margin:0 0 8px"><b>${esc(r.nama)}</b> • ${esc(r.ket)}</p><p class="muted" style="margin:0 0 10px">Tekan tombol di bawah, lalu tekan <b>Kirim</b> di WhatsApp. Kirim ke semua penerima agar cepat dijawab.</p>` +
+    tk.tokens.map((t, i) => `<a class="btn ok block" style="display:block;text-align:center;text-decoration:none;margin-top:8px" target="_blank" rel="noopener" data-sent="${esc(t.nama)}" href="${esc(waLink(r, t, remind))}">${(tk.sent || {})[t.nama] ? '✔ ' : ''}Kirim ke ${esc(t.nama)} (${esc(t.peran || '')})</a>`).join('');
+  modal({ title: 'Kirim link approval lewat WA', html, wide: false });
+  $$('#mBody [data-sent]').forEach(a => a.addEventListener('click', () => {
+    const all = LS.get('amgm_tok', {}); if (all[rowId]) { all[rowId].sent = all[rowId].sent || {}; all[rowId].sent[a.dataset.sent] = 1; LS.set('amgm_tok', all); }
+    a.textContent = '✔ ' + a.textContent.replace(/^✔ /, '');
+  }));
+}
+async function ingatkan(rowId) {
+  const r = findRow(rowId); if (!r) return;
+  toast('Menyiapkan pengingat…');
+  try {
+    await sync(false);
+    const d = await call('ingatkan', { target: rowId, tgl: r.tgl });
+    const tk = LS.get('amgm_tok', {}); tk[rowId] = { tokens: d.tokens, ts: Date.now(), sent: {} }; LS.set('amgm_tok', tk);
+    S.rem[rowId] = Date.now();
+    openWA(rowId, true);
+  } catch (e) { toast(e.message); }
+}
+
+/* ---------- Daftar hari ini & pemberitahuan ---------- */
+function rowView(r) {
+  const tk = (LS.get('amgm_tok', {}))[r.id];
+  const w = r.minta ? Math.max(0, Math.floor((nowMs() - stampMs(r.minta)) / 60000)) : 0;
+  const lim = (S.boot && S.boot.set && S.boot.set.ingatkan) || 5;
+  let cls = 'ok', tag = '', txt = '', bt = '', late = false;
+  const oleh = r.aprOleh ? ` oleh <b>${esc(r.aprOleh)}</b>${r.aprAlasan ? ' — ' + esc(r.aprAlasan) : ''}` : '';
+  const jn = { MASUK: 'MASUK', 'IZIN KELUAR': '🚪 IZIN KELUAR', KEMBALI: '↩ KEMBALI', PULANG: 'PULANG' }[r.jenis] || r.jenis;
+  if (r.status === 'PERLU APPROVAL') { cls = 'bad'; tag = `<span class="tag t-bad">${jn} DITAHAN</span>`; txt = esc(r.ket); bt = `<button class="btn sm warn" data-act="minta" data-id="${esc(r.id)}">Minta Approval</button>`; }
+  else if (r.status === 'MENUNGGU') {
+    cls = 'warn'; late = w >= lim; tag = `<span class="tag t-warn">${jn} • MENUNGGU APPROVAL</span>`;
+    txt = `${esc(r.ket)} • menunggu ${w} mnt${late ? ' — <b style="color:var(--bad)">BELUM DIJAWAB</b>' : ''}${S.online === false && !tk ? ' • belum terkirim (offline)' : ''}`;
+    bt = `<button class="btn sm warn" data-act="ingat" data-id="${esc(r.id)}">Ingatkan</button>` + (tk ? ` <button class="btn sm ghost" data-act="wa" data-id="${esc(r.id)}">Kirim WA</button>` : '');
+  }
+  else if (r.status === 'DISETUJUI' && r.ket.indexOf('IZIN TERLAMBAT') === 0) { cls = 'ok'; tag = '<span class="tag t-ok">MASUK • IZIN TERLAMBAT</span>'; txt = esc(r.ket) + oleh; }
+  else if (r.status === 'DISETUJUI') { cls = 'ok'; tag = `<span class="tag t-ok">${jn} • DISETUJUI</span>`; txt = esc(r.ket) + oleh; }
+  else if (r.status === 'DITOLAK') { cls = 'bad'; tag = `<span class="tag t-bad">${jn} • DITOLAK</span>`; txt = esc(r.ket) + oleh; }
+  else if (r.status === 'MANGKIR') { cls = 'bad'; tag = '<span class="tag t-bad">MANGKIR</span>'; txt = esc(r.ket); }
+  else {
+    const t = r.ket.indexOf('TERLAMBAT') === 0;
+    cls = r.jenis === 'MASUK' ? (t ? 'warn' : 'ok') : 'info';
+    tag = `<span class="tag ${t ? 't-warn' : r.jenis === 'MASUK' ? 't-ok' : 't-info'}">${jn}</span>`; txt = esc(r.ket) + (r.jenis === 'IZIN KELUAR' ? ' • ' + esc(r.alasan) : '');
+  }
+  if (r.pem === 'TEMUAN') txt += `<br><b style="color:var(--bad)">⚠ Temuan:</b> ${esc(r.pemCat)}`;
+  const pinBtn = (r.jenis === 'MASUK' && ((r.status === 'OK' && r.ket.indexOf('TERLAMBAT') === 0) || r.status === 'PERLU APPROVAL' || r.status === 'MENUNGGU')) || (r.jenis === 'IZIN KELUAR' && (r.status === 'PERLU APPROVAL' || r.status === 'MENUNGGU')) ? `<button class="btn sm ghost" data-act="pin" data-id="${esc(r.id)}">PIN Izin</button>` : '';
+  if (pinBtn) bt += ' ' + pinBtn;
+  const temuan = r.pem !== 'TEMUAN' && (r.status === 'OK' || r.status === 'DISETUJUI') ? `<button class="btn sm ghost" data-act="temuan" data-id="${esc(r.id)}">⚠ Temuan</button>` : '';
+  return { jam: r.jam, html: `<div class="fi ${cls} ${late ? 'late5' : ''}"><div style="display:flex;gap:10px;align-items:flex-start">${foto(r.nama).replace('class="ph ', 'style="width:44px;height:44px;font-size:20px;border-radius:10px;flex:none" class="ph ')}<div><b>${esc(r.nama)}</b> ${tag}<div class="fx">${txt}</div>${bt || temuan ? `<div class="fb">${bt} ${temuan}</div>` : ''}</div></div><div class="ftime">${esc(r.jam.slice(0, 5))}</div></div>` };
+}
+function renderFeed() {
+  const el = $('#feed'); if (!el || !S.L) return;
+  const items = S.L.rows.filter(r => r.jam).map(rowView)
+    .concat(S.eph.map(e => ({ jam: e.jam, html: `<div class="fi ${e.cls}"><div><b>${esc(e.nama)}</b> <span class="tag t-mute">${esc(e.tag)}</span><div class="fx">${e.text}</div></div><div class="ftime">${esc(e.jam.slice(0, 5))}</div></div>` })));
+  items.sort((a, b) => (a.jam < b.jam ? 1 : -1));
+  el.innerHTML = items.length ? items.slice(0, 80).map(i => i.html).join('') : '<div class="empty">Belum ada scan</div>';
+  renderIzin();
+  const mk = S.L.rows.filter(r => r.jenis === 'MASUK' && (r.status === 'OK' || r.status === 'DISETUJUI')).length;
+  const byN = {}; S.L.rows.forEach(r => { (byN[C_norm(r.nama)] = byN[C_norm(r.nama)] || []).push(r); });
+  let dlm = 0; Object.keys(byN).forEach(k => { const st = C_state(byN[k]).s; if (st === 'DI_DALAM' || st === 'IZIN_MENUNGGU' || st === 'PULANG_MENUNGGU') dlm++; });
+  $('#feedInfo').textContent = `• ${mk} sudah masuk • ${dlm} di dalam toko`;
+}
+$('#feed').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const id = b.dataset.id, a = b.dataset.act;
+  if (a === 'minta') openMinta(id); else if (a === 'ingat') ingatkan(id); else if (a === 'wa') openWA(id); else if (a === 'temuan') openTemuan(id); else if (a === 'pin') openPin(id);
+});
+
+/* Keputusan approval yang baru datang: bunyi + getar + layar penuh */
+function detectChanges() {
+  if (!S.L) return;
+  const first = !S.prevInit; S.prevInit = true;
+  S.L.rows.forEach(r => {
+    const was = S.prev[r.id];
+    if (!first && was === 'MENUNGGU' && (r.status === 'DISETUJUI' || r.status === 'DITOLAK')) {
+      const ok = r.status === 'DISETUJUI';
+      ok ? SND.ok() : SND.panjang(); vib(ok ? [200, 100, 200] : 800);
+      const info = `${esc(r.ket)}<br>${ok ? 'Disetujui' : 'Ditolak'} oleh <b>${esc(r.aprOleh)}</b>${r.aprAlasan ? ': ' + esc(r.aprAlasan) : ''}`;
+      const ttl = ok ? 'DISETUJUI' : (r.jenis === 'MASUK' ? 'DITOLAK — MANGKIR' : 'DITOLAK');
+      const sub = ok ? (r.jenis === 'MASUK' ? 'BOLEH MASUK' : r.jenis === 'PULANG' ? 'BOLEH PULANG' : 'BOLEH KELUAR') : (r.jenis === 'MASUK' ? 'TIDAK BOLEH MASUK' : r.jenis === 'PULANG' ? 'BELUM BOLEH PULANG' : 'TIDAK BOLEH KELUAR');
+      if (S.pinOwn[r.id]) { /* sudah ditampilkan hasil PIN */ } else if (!S.aOpen && !modalOpen()) ov(ok ? 'sukses' : 'tolak', ovHtml({ title: ttl, sub, nama: r.nama, info }));
+      else toast(`${r.nama}: ${ttl} oleh ${r.aprOleh}`);
+    }
+    S.prev[r.id] = r.status;
+  });
+}
+/* Pengingat bunyi + getar jika approval belum dijawab lewat batas menunggu */
+setInterval(() => {
+  if (!isSec() || !S.L) return;
+  const lim = ((S.boot && S.boot.set && S.boot.set.ingatkan) || 5) * 60000, now = nowMs();
+  let any = false;
+  S.L.rows.forEach(r => {
+    if (r.status !== 'MENUNGGU' || !r.minta) return;
+    const w = now - stampMs(r.minta);
+    if (w >= lim && now - (S.rem[r.id] || 0) >= lim) { S.rem[r.id] = now; any = true; toast(`${r.nama} belum dijawab ${Math.floor(w / 60000)} menit — tekan Ingatkan`); }
+  });
+  if (any) SND.tunggu();
+  renderFeed();
+}, 15000);
+
+
+/* ---------- PIN izin datang terlambat ---------- */
+S.pinWait = LS.get('amgm_pinwait', {}); S.pinRes = {}; S.pinOwn = {};
+function izinNote(nama) {
+  const l = (S.boot && S.boot.izinHariIni) || [];
+  return l.some(n => C_norm(n) === C_norm(nama)) ? '<br><b style="color:#0b5ed7">✔ Karyawan ini punya IZIN TERLAMBAT dari supervisor/manager. Minta PIN-nya.</b>' : '';
+}
+function renderIzin() {
+  const el = $('#izinInfo'); if (!el) return;
+  const l = ((S.boot && S.boot.izinHariIni) || []).filter(n => !(S.L && S.L.rows.some(r => C_norm(r.nama) === C_norm(n) && r.jenis === 'MASUK' && r.ket.indexOf('IZIN TERLAMBAT') === 0)));
+  el.classList.toggle('hidden', !l.length);
+  el.innerHTML = l.length ? '<b>Izin datang terlambat hari ini</b> (minta PIN ke supervisor/manager saat karyawan tiba):<br>' + l.map(esc).join(', ') : '';
+}
+function openPin(id) {
+  const r = findRow(id); if (!r) return toast('Data tidak ditemukan');
+  modal({ title: r.jenis === 'IZIN KELUAR' ? 'PIN izin keluar' : 'PIN izin terlambat', okText: 'Periksa PIN', okClass: 'ok',
+    html: `<div style="display:flex;gap:12px;align-items:center">${foto(r.nama)}<div><b style="font-size:18px">${esc(r.nama)}</b><br><span class="muted">${esc(r.ket)} • pukul ${esc(r.jam.slice(0, 5))}</span></div></div>
+      <label>PIN 4 digit (dari supervisor / manager)</label><input id="pnV" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" style="font-size:32px;letter-spacing:12px;text-align:center" placeholder="••••">
+      <p class="muted" style="margin:8px 0 0">PIN hanya berlaku untuk karyawan ini dan hari ini. Salah 3x, PIN terkunci.</p>`,
+    onOk: async () => {
+      const pin = $('#pnV').value.trim();
+      if (!/^\d{4}$/.test(pin)) throw new Error('PIN harus 4 angka');
+      const ev = mkEv('N', { target: id, pin: pin });
+      S.pinWait[ev.eid] = { nama: r.nama, id: id }; LS.set('amgm_pinwait', S.pinWait); S.pinOwn[id] = true;
+      pushEvent(ev);
+      $('#mErr').textContent = 'Memeriksa PIN…';
+      for (let i = 0; i < 3 && !S.pinRes[ev.eid]; i++) { const okS = await sync(false); if (S.pinRes[ev.eid] || !okS) break; if (!getQueue().some(e => e.eid === ev.eid)) break; }
+      const res = S.pinRes[ev.eid];
+      if (res) {
+        delete S.pinRes[ev.eid]; delete S.pinWait[ev.eid]; LS.set('amgm_pinwait', S.pinWait);
+        if (!res.ok) { S.pinOwn[id] = false; if (res.sudah) { return; } throw new Error(res.msg); }
+        SND.ok(); setTimeout(() => ov('sukses', ovHtml({ title: res.izin === 'KELUAR' ? 'IZIN KELUAR DITERIMA' : 'IZIN TERLAMBAT DITERIMA', sub: res.izin === 'KELUAR' ? 'BOLEH KELUAR' : 'BOLEH MASUK', nama: r.nama, info: `Izin dari <b>${esc(res.oleh)}</b>: ${esc(res.alasan)}` })), 60);
+        renderFeed(); return;
+      }
+      // belum ada jawaban server (offline): diterima sementara, diverifikasi saat online
+      applyEvLocal(ev); renderFeed();
+      SND.keluar(); setTimeout(() => ov('wait', ovHtml({ title: 'PIN DISIMPAN', sub: 'DIVERIFIKASI SAAT ONLINE', nama: r.nama, info: 'Internet belum tersambung. Karyawan boleh masuk; PIN diperiksa server begitu online. Jika PIN ternyata salah, HP ini memberi tahu.' })), 60);
+    } });
+  $('#mCancel').onclick = () => { S.closeModal(); };
+}
+/* Jawaban server atas PIN yang dikirim (termasuk PIN yang diterima sementara saat offline) */
+function handlePin(map) {
+  Object.keys(map).forEach(eid => {
+    const res = map[eid], w = S.pinWait[eid]; S.pinRes[eid] = res;
+    if (!w) return;
+    if (modalOpen() && ($('#pnV') || $('#izP'))) return; // sedang ditangani di dialog PIN
+    delete S.pinWait[eid]; LS.set('amgm_pinwait', S.pinWait); delete S.pinRes[eid];
+    if (!res.ok && !res.sudah) { SND.alarm2(); vib([300, 150, 300]); setTimeout(() => { if (!S.aOpen) ov('tolak', ovHtml({ title: 'PIN IZIN DITOLAK', sub: 'STATUS KEMBALI SEPERTI SEMULA', nama: w.nama, info: esc(res.msg) })); else toast(`PIN izin ${w.nama} ditolak: ${res.msg}`); }, 80); }
+  });
+}
+
+
+/* ---------- Laporan pagi / pulang ke WhatsApp ---------- */
+function openLaporan() {
+  modal({ title: 'Laporan ke WhatsApp',
+    html: `<p class="muted" style="margin:0 0 10px">Isi laporan: jumlah karyawan yang masuk, yang terlambat, dan rincian per divisi (jumlah orang di titik kumpul bila evakuasi). Perlu internet.</p>
+      <button class="btn ok block" style="display:block;width:100%;margin-bottom:8px" data-lj="PAGI">📋 Laporan PAGI (setelah selesai scan masuk)</button>
+      <button class="btn warn block" style="display:block;width:100%" data-lj="PULANG">🏠 Laporan PULANG (saat toko tutup)</button>
+      <p class="muted" style="margin:10px 0 0">Laporan pagi sebaiknya dibuat setelah batas scan masuk (lewat 08:20 Senin–Sabtu, lewat 09:50 Minggu/tanggal merah). Laporan pulang setelah semua karyawan pulang.</p>` });
+  $$('#mBody [data-lj]').forEach(b => b.onclick = () => buatLaporan(b.dataset.lj));
+}
+async function buatLaporan(jenis) {
+  const body = $('#mBody'); body.innerHTML = '<p>Menyiapkan laporan… (mengirim data scan lebih dulu)</p>';
+  try {
+    await sync(false);
+    if (getQueue().length) throw new Error('Masih ada ' + getQueue().length + ' data scan yang belum terkirim ke server. Pastikan internet tersambung, lalu coba lagi agar laporan akurat.');
+    const r = await call('laporan', { jenis: jenis, pencatat: (S.pet && S.pet.p) || '' });
+    const txt = r.teks, v = r.v;
+    const li = (x) => `<div class="lp-li"><span><b>${esc(x.nama)}</b>${x.divisi ? ' · ' + esc(x.divisi) : ''}${x.cat ? `<br><small>${esc(x.cat)}</small>` : ''}</span><span>${esc(x.info || '')}</span></div>`;
+    const card = (h, inner) => `<div class="lp-card"><h5>${esc(h)}</h5>${inner}</div>`;
+    const tb = v.tabel ? card(v.tabel.judul, `<table class="lp-tb"><thead><tr>${v.tabel.kepala.map(k => `<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${v.tabel.baris.map(b => `<tr><td>${esc(b[0])}</td>${b.slice(1).map((c, i) => `<td class="${i === b.length - 2 && Number(c) > 0 ? 'lp-bad' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody>${v.tabel.total ? `<tfoot><tr>${v.tabel.total.map((c, i) => `<td class="${i === v.tabel.total.length - 1 && Number(c) > 0 ? 'lp-bad' : ''}">${c}</td>`).join('')}</tr></tfoot>` : ''}</table>`) : '';
+    let det = '';
+    if (v.jenis === 'PAGI') {
+      det = tb + (v.terlambat.length ? card('Terlambat / izin', v.terlambat.map(li).join('')) : '')
+        + (v.belum.length ? card('Belum masuk', v.belum.map(n => `<span class="lp-chip">${esc(n)}</span>`).join('')) : '')
+        + card('Nama per divisi', `<div class="lp-det">${v.nama.map(d => `<b>${esc(d.d)} (${d.n}):</b> ${esc(d.nama.join(', ') || '-')}`).join('<br>')}</div>`);
+    } else {
+      det = (v.dalam.length ? card('Masih di dalam toko', v.dalam.map(li).join('')) : '') + (v.luar.length ? card('Izin keluar, belum kembali', v.luar.map(li).join('')) : '') + tb;
+    }
+    const btns = r.penerima.map(p => `<a class="lp-btn lp-wa" target="_blank" rel="noopener" href="https://wa.me/${esc(p.wa)}?text=${encodeURIComponent(txt)}">Kirim ke ${esc(p.nama)}${p.peran ? ' (' + esc(p.peran) + ')' : ''}</a>`).join('');
+    body.innerHTML = `${r.prematur ? `<div class="lp-warn"><b>⚠ Belum lewat ${esc(r.batas)}.</b> Data belum final${jenis === 'PAGI' ? ', masih mungkin ada karyawan yang datang' : ', karyawan masih mungkin berada di toko'}. Tunggu, atau kirim lalu buat laporan ulang nanti.</div>` : ''}
+      <div class="lp-hero lp-${v.hero.warna}"><small>${esc(v.tgl)} • ${esc(v.jam)} WITA</small><div class="lp-n">${v.hero.n} <span>${esc(v.hero.t)}</span></div></div>
+      <div class="lp-tiles">${v.tiles.map(t => `<div class="lp-t lp-${t[0]}"><b>${t[1]}</b><i>${esc(t[2])}</i></div>`).join('')}</div>
+      ${det}
+      <p class="muted" style="margin:10px 0 0">Tekan tombol, lalu tekan <b>Kirim</b> di WhatsApp.</p>${btns}
+      <a class="lp-btn lp-gh" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">Kirim ke grup / kontak lain</a>
+      <button class="lp-btn lp-gh" id="lpC">Salin teks</button>
+      <textarea id="lpT" readonly style="position:absolute;left:-9999px">${esc(txt)}</textarea>`;
+    $('#lpC').onclick = async () => { try { await navigator.clipboard.writeText(txt); toast('Teks disalin'); } catch (e) { const ta = $('#lpT'); ta.style.position = 'static'; ta.style.width = '100%'; ta.style.height = '140px'; ta.select(); toast('Teks dipilih, tekan Salin'); } };
+  } catch (e) {
+    body.innerHTML = `<p style="color:var(--bad)">${esc(e.message || 'Gagal membuat laporan')}</p><button class="btn ghost" id="lpR">Coba lagi</button>`;
+    $('#lpR').onclick = () => buatLaporan(jenis);
+  }
+}
+
+async function secStart() {
+  await IDB.restore();
+  const cached = LS.get('amgm_boot', null);
+  if (cached) { S.boot = cached; buildD(); rebuildLocal(); }
+  S.pet = LS.get('amgm_pet', null);
+  S.fotos = (await idbMeta('fotos')) || {};
+  renderPet(); renderFeed(); badge();
+  await sync(false, true);
+  if (!S.D) { $('#camMsg').classList.remove('hidden'); $('#camMsg').textContent = 'Data karyawan belum termuat. Sambungkan internet lalu muat ulang.'; return; }
+  if (!S.pet || S.pet.tgl !== todayWITA()) await openGate();
+  renderPet(); renderFeed();
+  startCam(); checkWarnings();
+}
+</script>
+<script>
+/* ============================================================
+   LAYAR MANAGER / SUPERVISOR / ADMIN + HALAMAN APPROVAL PUBLIK
+   ============================================================ */
+const tagH = (t, c) => `<span class="tag ${c}">${esc(t)}</span>`;
+const hasilTag = h => {
+  if (!h) return '';
+  if (h === 'TEPAT WAKTU' || h === 'HADIR (SALES PROMOTION)') return tagH(h, 't-ok');
+  if (h === 'IZIN TERLAMBAT') return tagH(h, 't-info');
+  if (h.indexOf('TERLAMBAT') === 0) return tagH(h, 't-warn');
+  if (h === 'BELUM ABSEN' || h === 'MENUNGGU APPROVAL') return tagH(h, 't-warn');
+  if (isMk(h) || h.indexOf('DITAHAN') === 0 || h.indexOf('TIDAK TERJADWAL') >= 0) return tagH(h, 't-bad');
+  return tagH(h, 't-mute');
+};
+const isMk = h => !!h && (h.indexOf('MANGKIR') === 0 || h === 'TIDAK HADIR');
+const errH = e => `<div class="empty" style="color:var(--bad)">${esc(e.message)}</div>`;
+const NOTE = (t, c) => `<div class="msg" style="color:var(--${c || 'muted'})">${esc(t)}</div>`;
+
+/* ---------- Dashboard ---------- */
+async function loadDash() {
+  try {
+    const d = await call('dashboard'); S.dash = d; renderDash();
+  } catch (e) { if (!e.habis) $('#dashTbl').innerHTML = errH(e); }
+}
+const DASH_F = [['semua', 'Semua'], ['belum', 'Belum absen'], ['sudah', 'Sudah masuk'], ['telat', 'Terlambat'], ['izinT', 'Izin terlambat'], ['menunggu', 'Menunggu approval'], ['ditahan', 'Ditahan/Mangkir'], ['luar', 'Izin keluar'], ['pulang', 'Sudah pulang'], ['libur', 'Tidak wajib hari ini']];
+function dashFilter(f, x) {
+  switch (f) {
+    case 'belum': return x.wajib && x.hasil === 'BELUM ABSEN';
+    case 'sudah': return x.acc;
+    case 'telat': return x.hasil.indexOf('TERLAMBAT') === 0;
+    case 'izinT': return x.hasil === 'IZIN TERLAMBAT';
+    case 'menunggu': return x.menunggu || x.hasil === 'MENUNGGU APPROVAL';
+    case 'ditahan': return x.hasil.indexOf('DITAHAN') === 0 || isMk(x.hasil);
+    case 'luar': return x.state === 'IZIN_KELUAR';
+    case 'pulang': return x.state === 'PULANG';
+    case 'libur': return !x.wajib;
+    default: return x.wajib || x.jamMasuk;
+  }
+}
+function renderDash() {
+  const d = S.dash; if (!d) return;
+  const r = d.ringkas, j = d.jadwal || {};
+  $('#dashInfo').innerHTML = `${esc(fmtTgl(d.tanggal))} • ${esc(d.jam.slice(0, 5))} WITA • ${esc(j.jenis || '')}: masuk ${esc(j.masuk || '-')} / pulang ${esc(j.pulang || '-')} • toleransi ditolak mulai ${esc(j.batas || '-')}`;
+  const box = [['Wajib hadir', r.wajib, ''], ['Sudah masuk', r.masuk, 'ok'], ['Tepat waktu', r.tepat, 'ok'], ['Terlambat', r.terlambat, 'warn'], ['Izin terlambat', r.izinTerlambat || 0, ''], ['Menunggu approval', r.menunggu, 'warn'], ['Ditahan / mangkir', r.ditahan, 'bad'], ['Belum absen', r.belum, 'bad'], ['Izin keluar', r.diluar, ''], ['Sudah pulang', r.pulang, '']];
+  $('#dashStats').innerHTML = box.map(b => `<div class="stat ${b[2]}"><b>${b[1]}</b>${esc(b[0])}</div>`).join('');
+  const f = S.dashF || 'semua';
+  $('#dashChips').innerHTML = DASH_F.map(c => `<button class="chip ${c[0] === f ? 'on' : ''}" data-f="${c[0]}">${esc(c[1])} (${d.list.filter(x => dashFilter(c[0], x)).length})</button>`).join('');
+  const list = d.list.filter(x => dashFilter(f, x));
+  $('#dashTbl').innerHTML = list.length ? `<table><tr><th>Nama</th><th>Divisi</th><th>Masuk</th><th>Status</th><th>Pulang / posisi</th><th>Petugas</th></tr>${list.map(x => `<tr ${isMk(x.hasil) || x.hasil === 'BELUM ABSEN' && x.wajib ? 'class="bad"' : ''}>
+    <td><b>${esc(x.nama)}</b></td><td>${esc(x.divisi)}</td><td>${esc((x.jamMasuk || '').slice(0, 5))}</td><td>${hasilTag(x.hasil)}${x.wajib ? '' : `<div class="muted">${esc(x.why || '')}</div>`}</td>
+    <td>${esc((x.pulang || '').toString())}${x.jamPulang ? ' ' + esc(x.jamPulang.slice(0, 5)) : ''}${x.izin ? `<div class="muted">${esc(x.izin)}</div>` : ''}</td><td class="muted">${esc(x.pet || '')}</td></tr>`).join('')}</table>` : '<div class="empty">Tidak ada data</div>';
+}
+$('#dashChips').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { S.dashF = b.dataset.f; renderDash(); } });
+
+/* ---------- Approval ---------- */
+async function loadApr() {
+  loadIzin();
+  try {
+    const d = await call('approvalList');
+    const jn = r => ({ MASUK: 'Masuk', 'IZIN KELUAR': 'Izin keluar', PULANG: 'Pulang cepat' }[r.jenis] || r.jenis);
+    $('#aprPend').innerHTML = d.pending.length ? d.pending.map(r => `<div class="fi ${r.status === 'MENUNGGU' ? 'warn' : 'bad'}" style="margin-bottom:8px"><div style="display:flex;gap:10px;align-items:center">${foto(r.nama)}<div><b>${esc(r.nama)}</b> ${tagH(jn(r), 't-warn')} ${tagH(r.status === 'MENUNGGU' ? 'MENUNGGU' : 'BELUM DIMINTA', r.status === 'MENUNGGU' ? 't-warn' : 't-mute')}
+      <div class="fx">${esc(r.ket)} • ${esc(fmtTgl(r.tgl))} ${esc((r.jam || '').slice(0, 5))}${r.alasan ? ' • ' + esc(r.alasan) : ''} • security: ${esc(r.pet || '-')}</div>
+      <div class="fb"><button class="btn sm ok" data-d="SETUJU" data-i="${esc(r.id)}" data-t="${esc(r.tgl)}" data-n="${esc(r.nama)}">Setujui</button> <button class="btn sm danger" data-d="TOLAK" data-i="${esc(r.id)}" data-t="${esc(r.tgl)}" data-n="${esc(r.nama)}">Tolak</button></div></div></div></div>`).join('') : '<div class="empty">Tidak ada permintaan</div>';
+    $('#aprRecent').innerHTML = d.recent.length ? `<table><tr><th>Jam</th><th>Nama</th><th>Jenis</th><th>Keputusan</th><th>Oleh</th><th>Alasan</th></tr>${d.recent.map(r => `<tr><td>${esc((r.aprWaktu || '').slice(11, 16))}</td><td><b>${esc(r.nama)}</b></td><td>${esc(r.jenis)}<div class="muted">${esc(r.ket)}</div></td><td>${tagH(r.status, r.status === 'DISETUJUI' ? 't-ok' : 't-bad')}</td><td>${esc(r.aprOleh)}</td><td>${esc(r.aprAlasan || '')}</td></tr>`).join('')}</table>` : '<div class="empty">Belum ada keputusan hari ini</div>';
+  } catch (e) { if (!e.habis) $('#aprPend').innerHTML = errH(e); }
+}
+$('#aprPend').addEventListener('click', e => {
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  const kep = b.dataset.d, id = b.dataset.i, tgl = b.dataset.t;
+  modal({ title: (kep === 'SETUJU' ? 'Setujui — ' : 'Tolak — ') + b.dataset.n, okText: kep === 'SETUJU' ? 'Setujui' : 'Tolak', okClass: kep === 'SETUJU' ? 'ok' : 'danger',
+    html: `<label>Alasan ${kep === 'TOLAK' ? '(wajib)' : '(opsional)'}</label><input id="adA" placeholder="Alasan keputusan">`,
+    onOk: async () => { await call('decide', { id, tgl, keputusan: kep, alasan: $('#adA').value }); toast('Keputusan tersimpan'); loadApr(); } });
+});
+$('#relSec').onclick = () => modal({ title: 'Lepas kunci login Security', okText: 'Lepas kunci', okClass: 'warn',
+  html: '<p>Semua sesi Security akan dikeluarkan dan HP mana pun boleh login. Data scan yang masih tersimpan di HP lama tetap dikirim saat HP itu online.</p><label>Alasan</label><input id="rlA" placeholder="mis. HP security lama mati / hilang">',
+  onOk: async () => { await call('lepasKunci', { semua: true, alasan: $('#rlA').value }); toast('Kunci login Security dilepas'); } });
+
+/* ---------- Data ---------- */
+async function loadData() {
+  const box = $('#dTbl'); box.innerHTML = '<div class="empty">Memuat…</div>';
+  const from = $('#dFrom').value, to = $('#dTo').value, f = $('#dFilter').value;
+  try {
+    if (f === 'tolak') {
+      const l = await call('tolakList', { from, to });
+      box.innerHTML = l.length ? `<table><tr><th>Waktu</th><th>Isi scan</th><th>Nama</th><th>Alasan</th><th>Pencatat</th></tr>${l.map(x => `<tr class="bad"><td>${esc(x.waktu)}</td><td>${esc(x.isi)}</td><td>${esc(x.nama || '-')}</td><td>${esc(x.alasan)}</td><td>${esc(x.pet)}</td></tr>`).join('')}</table>` : '<div class="empty">Tidak ada scan ditolak</div>';
+      return;
+    }
+    let l = await call('data', { from, to }); S.dataRows = l;
+    const fl = { telat: x => x.hasil.indexOf('TERLAMBAT') === 0, izinT: x => x.hasil === 'IZIN TERLAMBAT', mangkir: x => isMk(x.hasil) || x.hasil.indexOf('DITAHAN') === 0, izin: x => x.izinN > 0 || !!x.izin,
+      cepat: x => /^PULANG CEPAT/.test(x.pulang), temuan: x => /^TEMUAN/.test(x.pem) }[f];
+    if (fl) l = l.filter(fl);
+    box.innerHTML = l.length ? `<table><tr><th>Tanggal</th><th>Nama</th><th>Masuk</th><th>Status masuk</th><th>Pulang</th><th>Izin keluar</th><th>Pencatat / pemeriksa</th><th>Catatan</th></tr>${l.map((x, i) => `<tr class="${isMk(x.hasil) ? 'bad' : ''}" data-n="${esc(x.nama)}" data-t="${esc(x.tgl)}" style="cursor:pointer">
+      <td>${esc(fmtTgl(x.tgl))}</td><td><b>${esc(x.nama)}</b></td><td>${esc((x.jamMasuk || '').slice(0, 5))}</td><td>${hasilTag(x.hasil)}${x.aprOleh ? `<div class="muted">oleh ${esc(x.aprOleh)}</div>` : ''}</td>
+      <td>${esc(x.pulang || '')}${x.jamPulang ? ' ' + esc(x.jamPulang.slice(0, 5)) : ''}</td><td class="muted">${esc(x.izin || '')}</td><td class="muted">${esc([x.pet, x.p1, x.p2].filter(Boolean).join(' / '))}</td><td class="muted">${/^TEMUAN/.test(x.pem) ? esc(x.pem) : ''}</td></tr>`).join('')}</table>
+      <div class="muted" style="margin-top:6px">Klik baris untuk melihat semua pergerakan${isMS() ? ' dan mengoreksi' : ''}.</div>` : '<div class="empty">Tidak ada data</div>';
+  } catch (e) { if (!e.habis) box.innerHTML = errH(e); }
+}
+$('#dGo').onclick = loadData;
+$('#dTbl').addEventListener('click', async e => {
+  const tr = e.target.closest('tr[data-n]'); if (!tr) return;
+  try {
+    const rows = await call('detail', { nama: tr.dataset.n, tgl: tr.dataset.t });
+    const html = `<div class="tbl"><table><tr><th>Jam</th><th>Jenis</th><th>Status</th><th>Keterangan</th><th>Approval</th><th>Petugas</th>${isMS() ? '<th></th>' : ''}</tr>${rows.map(r => `<tr><td>${esc((r.jam || '').slice(0, 5))}</td><td>${esc(r.jenis)}</td><td>${esc(r.status)}</td><td>${esc(r.ket)}${r.alasan ? `<div class="muted">${esc(r.alasan)}</div>` : ''}${r.pem === 'TEMUAN' ? `<div style="color:var(--bad)">⚠ ${esc(r.pemCat)}</div>` : ''}</td>
+      <td>${r.aprOleh ? esc(r.aprOleh) + (r.aprAlasan ? `<div class="muted">${esc(r.aprAlasan)}</div>` : '') : ''}</td><td class="muted">${esc([r.pet, r.p1, r.p2].filter(Boolean).join(' / '))}${r.man === 'Ya' ? '<div>(diedit manual)</div>' : ''}</td>
+      ${isMS() ? `<td>${r.jenis === 'MASUK' || r.jenis === 'PULANG' ? `<button class="btn ghost sm" data-ed="${esc(r.id)}" data-tgl="${esc(r.tgl)}" data-jam="${esc(r.jam)}" data-st="${esc(r.status === 'PERLU APPROVAL' || r.status === 'MENUNGGU' || r.status === 'MANGKIR' ? 'DITOLAK' : r.status)}">Koreksi</button>` : ''}</td>` : ''}</tr>`).join('')}</table></div>`;
+    modal({ title: `${tr.dataset.n} — ${fmtTgl(tr.dataset.t)}`, html: html || '<div class="empty">Tidak ada gerakan</div>', wide: true });
+    $$('#mBody [data-ed]').forEach(b => b.onclick = () => openEdit(b.dataset));
+  } catch (err) { toast(err.message); }
+});
+function openEdit(ds) {
+  S.closeModal();
+  modal({ title: 'Koreksi data (tercatat di Audit Log)', okText: 'Simpan koreksi', okClass: 'warn',
+    html: `<label>Jam (JJ:MM)</label><input id="edJ" value="${esc((ds.jam || '').slice(0, 5))}"><label>Status</label><select id="edS"><option value="OK">OK (tercatat normal)</option><option value="DISETUJUI">DISETUJUI</option><option value="DITOLAK">DITOLAK (mangkir)</option></select><label>Alasan koreksi (wajib)</label><input id="edA">`,
+    onOk: async () => { await call('edit', { id: ds.ed, tgl: ds.tgl, jam: $('#edJ').value, status: $('#edS').value, alasan: $('#edA').value }); toast('Koreksi tersimpan'); loadData(); } });
+  $('#edS').value = ds.st === 'MENUNGGU' ? 'DITOLAK' : ds.st;
+}
+
+/* ---------- Download Excel ---------- */
+$('#dlChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-q]'); if (!b) return;
+  const t = todayWITA(), q = b.dataset.q;
+  if (q === 'bulan') { $('#dlFrom').value = t.slice(0, 8) + '01'; $('#dlTo').value = t; }
+  else if (q === 'lalu') { const f = addDays(t.slice(0, 8) + '01', -1); $('#dlFrom').value = f.slice(0, 8) + '01'; $('#dlTo').value = f; }
+  else { $('#dlFrom').value = addDays(t, -(Number(q) - 1)); $('#dlTo').value = t; }
+});
+const EXCEL_CDN = ['https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js', 'https://unpkg.com/exceljs@4.4.0/dist/exceljs.min.js'];
+const ensureExcel = () => loadLib(EXCEL_CDN, () => window.ExcelJS, 'Excel');
+const cellText = c => { const v = c.value; if (v == null) return ''; if (typeof v === 'object') return String(v.text || v.result || (v.richText ? v.richText.map(x => x.text).join('') : '') || ''); return String(v); };
+function saveBlob(buf, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+$('#dlBtn').onclick = async () => {
+  const b = $('#dlBtn'), m = $('#dlMsg'); b.disabled = true;
+  try {
+    m.textContent = 'Mengambil data…'; await ensureExcel();
+    const d = await call('download', { from: $('#dlFrom').value, to: $('#dlTo').value });
+    m.textContent = 'Menyusun Excel…'; await tick();
+    await buildExcel(d);
+    m.innerHTML = '<span style="color:var(--ok)">Excel berhasil dibuat. Password file ada di Pengaturan (hanya Manager).</span>';
+  } catch (e) { m.innerHTML = `<span style="color:var(--bad)">${esc(e.message)}</span>`; }
+  b.disabled = false;
+};
+async function buildExcel(d) {
+  const wb = new ExcelJS.Workbook(); wb.creator = 'Amigoo Makassar'; wb.created = new Date();
+  const periode = `${fmtTgl(d.from)} s/d ${fmtTgl(d.to)}`;
+  const bd = { style: 'thin', color: { argb: 'FFD0D7E2' } }, border = { top: bd, left: bd, bottom: bd, right: bd };
+  const head = row => row.eachCell(c => { c.font = { bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1F4E78' } }; c.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true }; c.border = border; });
+  const fill = a => ({ type: 'pattern', pattern: 'solid', fgColor: { argb: a } });
+  const red = fill('FFFDE2E2'), amber = fill('FFFFF1D6');
+  const mk = (name, ttl, widths, heads) => {
+    const ws = wb.addWorksheet(name, { views: [{ state: 'frozen', ySplit: 4 }] });
+    ws.columns = widths.map(w => ({ width: w }));
+    ws.mergeCells(1, 1, 1, heads.length); ws.getCell(1, 1).value = ttl; ws.getCell(1, 1).font = { bold: true, size: 14, color: { argb: 'FF1F4E78' } };
+    ws.mergeCells(2, 1, 2, heads.length); ws.getCell(2, 1).value = `Periode: ${periode}   •   Dibuat: ${d.dibuat} WITA oleh ${d.oleh}`; ws.getCell(2, 1).font = { italic: true, color: { argb: 'FF6B7280' } };
+    ws.addRow([]); head(ws.addRow(heads)); return ws;
+  };
+  const body = (ws, vals, f) => { const r = ws.addRow(vals); r.eachCell({ includeEmpty: true }, c => { c.border = border; c.alignment = { vertical: 'top', wrapText: true }; if (f) c.fill = f; }); };
+  const ws1 = mk('Rekap', 'REKAP ABSENSI MASUK/PULANG — AMIGOO MAKASSAR', [5, 30, 16, 9, 9, 11, 11, 12, 13, 13, 12, 12, 11, 12, 11, 11, 12],
+    ['No', 'Nama', 'Divisi', 'Hari Wajib', 'Tepat Waktu', 'Terlambat', 'Terlambat Disetujui', 'Total Menit Telat', 'Mangkir (Lewat Toleransi)', 'Tidak Hadir', 'Tidak Terjadwal', 'Izin Terlambat (PIN)', 'Pulang Cepat', 'Tidak Scan Pulang', 'Izin Keluar (x)', 'Izin Keluar (menit)', 'Persen Hadir Tepat']);
+  if (!d.rekap.length) body(ws1, ['', 'Tidak ada data pada periode ini']);
+  d.rekap.forEach((k, i) => body(ws1, [i + 1, k.nama, k.divisi, k.wajib, k.tepat, k.terlambat, k.setuju, k.menitLambat, k.mangkirTol, k.mangkirScan, k.tdkTerjadwal, k.izinTerlambat, k.pulangCepat, k.tdkScanPulang, k.izinN, k.izinMenit, k.wajib ? Math.round(k.tepat * 100 / k.wajib) + '%' : '-'], k.mangkirTol + k.mangkirScan > 0 ? red : k.terlambat > 0 ? amber : null));
+  const ws2 = mk('Absensi Harian', 'ABSENSI HARIAN — AMIGOO MAKASSAR', [12, 28, 15, 10, 26, 10, 26, 40, 24, 24, 22, 30],
+    ['Tanggal', 'Nama', 'Divisi', 'Jam Masuk', 'Status Masuk', 'Menit Telat', 'Pulang', 'Izin Keluar', 'Approval / Alasan', 'Pencatat', 'Pemeriksa 1 / 2', 'Pemeriksaan']);
+  d.harian.forEach(x => body(ws2, [fmtTgl(x.tgl), x.nama, x.divisi, (x.jamMasuk || '').slice(0, 8), x.hasil, x.mnt || '', (x.pulang || '') + (x.jamPulang ? ' ' + x.jamPulang.slice(0, 5) : ''), x.izin || '',
+    [x.aprOleh ? 'oleh ' + x.aprOleh : '', x.aprAlasan, x.alasan].filter(Boolean).join(' — '), x.pet || '', [x.p1, x.p2].filter(Boolean).join(' / '), x.pem === 'OK' ? '' : x.pem || ''],
+    isMk(x.hasil) || x.hasil.indexOf('DITAHAN') === 0 ? red : x.hasil.indexOf('TERLAMBAT') === 0 ? amber : null));
+  const ws3 = mk('Gerakan', 'SEMUA PERGERAKAN KELUAR-MASUK — AMIGOO MAKASSAR', [12, 10, 28, 14, 15, 36, 9, 26, 12, 18, 26, 20, 20, 20, 30],
+    ['Tanggal', 'Jam', 'Nama', 'Jenis', 'Status', 'Keterangan', 'Menit', 'Alasan', 'Diminta', 'Approval Oleh', 'Alasan Approval', 'Pencatat', 'Pemeriksa 1', 'Pemeriksa 2', 'Catatan Pemeriksaan']);
+  d.gerakan.forEach(r => body(ws3, [fmtTgl(r.tgl), (r.jam || '').slice(0, 8), r.nama, r.jenis, r.status, r.ket, r.mnt === '' ? '' : Number(r.mnt), r.alasan, (r.minta || '').slice(11, 16), r.aprOleh, r.aprAlasan, r.pet, r.p1, r.p2, r.pemCat], r.status === 'DITOLAK' || r.status === 'MANGKIR' ? red : null));
+  const ws4 = mk('Scan Ditolak', 'SCAN DITOLAK — AMIGOO MAKASSAR', [20, 30, 40, 26, 16, 20], ['Waktu', 'Isi Scan', 'Alasan', 'Nama Terdeteksi', 'Akun', 'Pencatat']);
+  if (!d.tolak.length) body(ws4, ['Tidak ada scan ditolak']);
+  d.tolak.forEach(x => body(ws4, [x.waktu, x.isi, x.alasan, x.nama || '-', x.oleh, x.pet]));
+  for (const w of [ws1, ws2, ws3, ws4]) await w.protect(d.password, { spinCount: 1000, selectLockedCells: true, selectUnlockedCells: true, formatCells: false, formatColumns: false, formatRows: false, insertRows: false, deleteRows: false, sort: false, autoFilter: false });
+  saveBlob(await wb.xlsx.writeBuffer(), `Absensi Masuk Pulang_${fmtTgl(d.from)}_sd_${fmtTgl(d.to)}.xlsx`);
+}
+
+/* ---------- Pengaturan (Manager) ---------- */
+const SET_TABS = [['jadwal', 'Jadwal & Aturan'], ['kar', 'Karyawan'], ['pen', 'Penerima Approval (WA)'], ['pet', 'Petugas Security'], ['libur', 'Tanggal Merah'], ['piket', 'Piket Minggu'], ['izin', 'Izin / Cuti'], ['user', 'User & Kunci'], ['audit', 'Audit Log']];
+function openSet(sub) {
+  S.setSub = sub;
+  $('#setNav').innerHTML = SET_TABS.map(t => `<button class="${t[0] === sub ? 'active' : ''}" data-s="${t[0]}">${esc(t[1])}</button>`).join('');
+  $('#setBody').innerHTML = '<div class="empty">Memuat…</div>';
+  (SETF[sub] || SETF.jadwal)().catch(e => { if (!e.habis) $('#setBody').innerHTML = errH(e); });
+}
+$('#setNav').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) openSet(b.dataset.s); });
+const setBody = h => { $('#setBody').innerHTML = h; };
+const SETF = {};
+const SKEYS = [['JAM_MASUK_BIASA', 'Jam masuk Senin–Sabtu', 'JJ:MM'], ['JAM_PULANG_BIASA', 'Jam pulang Senin–Sabtu', 'JJ:MM'], ['TOLERANSI_BIASA_MENIT', 'Toleransi Senin–Sabtu (menit; scan ditolak mulai menit ke-N)', 'n'],
+  ['JAM_MASUK_LIBUR', 'Jam masuk Minggu / tanggal merah', 'JJ:MM'], ['JAM_PULANG_LIBUR', 'Jam pulang Minggu / tanggal merah', 'JJ:MM'], ['TOLERANSI_LIBUR_MENIT', 'Toleransi Minggu / tanggal merah (menit)', 'n'],
+  ['ANTI_SCAN_GANDA_DETIK', 'Anti scan ganda (detik)', 'n'], ['APPROVAL_BERLAKU_MENIT', 'Masa berlaku link approval (menit)', 'n'], ['INGATKAN_MENIT', 'Bunyi pengingat jika approval belum dijawab (menit)', 'n'],
+  ['KUNCI_SEPI_MENIT', 'Kunci login Security lepas otomatis setelah HP diam (menit)', 'n'], ['SESI_JAM', 'Lama sesi login (jam)', 'n'], ['SESI_INGAT_HARI', 'Lama sesi “ingat login” (hari)', 'n'], ['EXCEL_PASSWORD', 'Password file Excel', 't']];
+SETF.jadwal = async () => {
+  const s = await call('getSettings');
+  setBody(`<div class="card"><h3>Jadwal & aturan</h3><div class="row" style="flex-wrap:wrap">${SKEYS.map(k => `<div style="min-width:240px"><label>${esc(k[1])}</label><input data-k="${k[0]}" value="${esc(s[k[0]] || '')}"></div>`).join('')}</div>
+    <p class="muted">Contoh: jam masuk 08:15 dan toleransi 5 → terlambat mulai 08:16, scan ditolak pukul 08:20.</p><button class="btn" id="sSave">Simpan</button><div class="msg" id="sMsg"></div></div>`);
+  $('#sSave').onclick = async () => {
+    const o = {}; $$('#setBody [data-k]').forEach(i => { o[i.dataset.k] = i.value; });
+    try { await call('saveSettings', { settings: o }); $('#sMsg').innerHTML = '<span style="color:var(--ok)">Tersimpan. HP Security memakai pengaturan baru setelah sinkron berikutnya (maks. 5 menit).</span>'; } catch (e) { $('#sMsg').innerHTML = `<span style="color:var(--bad)">${esc(e.message)}</span>`; }
+  };
+};
+
+/* Karyawan */
+let KAR = [];
+const HARI = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+SETF.kar = async () => { KAR = await call('karyawanList'); S.fotoReq = Object.keys(S.fotos).length ? 0 : 1; if (S.fotoReq) { try { const f = await call('fotos', {}); S.fotos = f.list || {}; } catch (e) {} } renderKar(); };
+function renderKar() {
+  const q = (S.karQ || '').toLowerCase();
+  setBody(`<div class="card"><h3>Karyawan (${KAR.length})</h3><div class="row" style="align-items:flex-end"><div><label>Cari</label><input id="kQ" value="${esc(S.karQ || '')}" placeholder="Nama / divisi"></div>
+    <div style="flex:0;white-space:nowrap"><button class="btn" id="kAdd">+ Tambah</button> <button class="btn ghost" id="kTpl">Template Excel</button> <label class="btn ghost" style="display:inline-block;margin:0">Upload Excel<input type="file" id="kFile" accept=".xlsx" class="hidden"></label></div></div>
+    <div class="msg" id="kMsg"></div><div class="tbl"><table><tr><th></th><th>Nama</th><th>Divisi</th><th>Aktif</th><th>Kode kartu</th><th></th></tr>${KAR.filter(k => !q || (k.nama + ' ' + k.divisi).toLowerCase().includes(q)).map(k => `<tr><td>${foto(k.nama).replace('class="ph ', 'style="width:34px;height:34px;font-size:16px;border-radius:8px" class="ph ')}</td><td><b>${esc(k.nama)}</b></td><td>${esc(k.divisi)}</td><td>${k.aktif === 'Ya' ? tagH('Aktif', 't-ok') : tagH('Nonaktif', 't-mute')}</td><td class="muted">${esc(k.kode)}</td><td><button class="btn ghost sm" data-ke="${esc(k.nama)}">Edit</button></td></tr>`).join('')}</table></div></div>`);
+  $('#kQ').oninput = e => { S.karQ = e.target.value; const p = e.target.selectionStart; renderKar(); const i = $('#kQ'); i.focus(); i.setSelectionRange(p, p); };
+  $('#kAdd').onclick = () => openKar(null);
+  $$('#setBody [data-ke]').forEach(b => b.onclick = () => openKar(KAR.find(k => k.nama === b.dataset.ke)));
+  $('#kTpl').onclick = kTemplate;
+  $('#kFile').onchange = kImport;
+}
+function openKar(k) {
+  const DV = ['Toko', 'Gudang', 'Admin', 'Kasir', 'Sales Promotion'];
+  modal({ title: k ? 'Edit karyawan' : 'Tambah karyawan', wide: false, okText: 'Simpan',
+    html: `<label>Nama (sesuai QR, tanpa _AMIGOO)</label><input id="kN" value="${esc(k ? k.nama : '')}"><label>Divisi</label><select id="kD">${DV.map(d => `<option ${k && k.divisi === d ? 'selected' : ''}>${d}</option>`).join('')}</select>
+      <p class="muted" style="margin:4px 0">Senin–Sabtu semua divisi wajib hadir. Minggu/tanggal merah: Toko &amp; Kasir wajib hadir; Gudang &amp; Admin hanya jika dijadwalkan piket. <b>Sales Promotion</b> (SPG titipan supplier): tanpa jam masuk/pulang, hanya dicatat masuk, keluar, kembali, pulang.</p>
+      <label>Aktif</label><select id="kA"><option>Ya</option><option ${k && k.aktif === 'Tidak' ? 'selected' : ''}>Tidak</option></select>
+      <label>Kode kartu (kosong = kartu lama <i>Nama_AMIGOO</i>)</label><input id="kK" value="${esc(k ? k.kode : '')}" placeholder="mis. A12">
+      ${k ? `<label>Foto (tampil di layar Security)</label><div style="display:flex;gap:10px;align-items:center">${foto(k.nama)}<input type="file" id="kF" accept="image/*" style="flex:1"><button class="btn ghost sm" id="kFx" type="button">Hapus foto</button></div>` : ''}
+      ${k ? '<div style="margin-top:12px"><button class="btn ghost sm" id="kDel" type="button" style="color:var(--bad)">Hapus karyawan…</button></div>' : ''}`,
+    onOk: async () => {
+            KAR = await call('saveKaryawan', { lama: k ? k.nama : '', nama: $('#kN').value, divisi: $('#kD').value, aktif: $('#kA').value, kode: $('#kK').value });
+      const f = $('#kF') && $('#kF').files[0];
+      if (f) { const data = await shrink(f); await call('saveFoto', { nama: $('#kN').value.trim().replace(/\s+/g, ' '), data }); S.fotos[C_norm($('#kN').value)] = data; }
+      renderKar();
+    } });
+  if (k) {
+    $('#kFx').onclick = async () => { try { await call('saveFoto', { nama: k.nama, data: '' }); delete S.fotos[C_norm(k.nama)]; toast('Foto dihapus'); S.closeModal(); renderKar(); } catch (e) { toast(e.message); } };
+    $('#kDel').onclick = () => { S.closeModal(); modal({ title: 'Hapus ' + k.nama, okText: 'Hapus permanen', okClass: 'danger',
+      html: `<p>Riwayat absensi lama tetap ada. Jika karyawan hanya berhenti bekerja, lebih baik pilih <b>Aktif = Tidak</b>.</p><label>Ketik nama lengkap untuk konfirmasi</label><input id="dK"><label>Alasan</label><input id="dA">`,
+      onOk: async () => { KAR = await call('hapusKaryawan', { nama: k.nama, konfirmasi: $('#dK').value, alasan: $('#dA').value }); renderKar(); } }); };
+  }
+}
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onerror = () => rej(new Error('File foto tidak bisa dibaca'));
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const s = Math.min(1, 220 / Math.min(img.width, img.height)), w = Math.round(img.width * s), h = Math.round(img.height * s);
+      const c = document.createElement('canvas'); const side = Math.min(w, h); c.width = c.height = side;
+      c.getContext('2d').drawImage(img, (w - side) / 2 / s, (h - side) / 2 / s, side / s, side / s, 0, 0, side, side);
+      for (const q of [0.8, 0.65, 0.5, 0.4, 0.3]) { const d = c.toDataURL('image/jpeg', q); if (d.length < 40000) return res(d); }
+      rej(new Error('Foto terlalu besar'));
+    };
+    img.src = url;
+  });
+}
+async function kTemplate() {
+  try {
+    await ensureExcel();
+    const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet('Karyawan', { views: [{ state: 'frozen', ySplit: 1 }] });
+    ws.columns = [{ header: 'Nama Karyawan', width: 36 }, { header: 'Divisi', width: 18 }, { header: 'Aktif', width: 10 }, { header: 'Kode Kartu', width: 14 }];
+    ws.getRow(1).eachCell(c => { c.font = { bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1F4E78' } }; c.alignment = { horizontal: 'center', wrapText: true }; });
+    if (KAR.length) KAR.forEach(k => ws.addRow([k.nama, k.divisi, k.aktif, k.kode]));
+    else [['Contoh Nama Toko', 'Toko', 'Ya', ''], ['Contoh Nama Gudang', 'Gudang', 'Ya', ''], ['Contoh Nama Kasir', 'Kasir', 'Ya', '']].forEach(r => ws.addRow(r));
+    for (let r = 2; r <= 1000; r++) {
+      ws.getCell(r, 1).numFmt = '@';
+      ws.getCell(r, 2).dataValidation = { type: 'list', allowBlank: true, formulae: ['"Toko,Gudang,Admin,Kasir,Sales Promotion"'], showErrorMessage: true, error: 'Pilih Toko, Gudang, Admin, Kasir atau Sales Promotion' };
+      ws.getCell(r, 3).dataValidation = { type: 'list', allowBlank: true, formulae: ['"Ya,Tidak"'], showErrorMessage: true, error: 'Pilih Ya atau Tidak' };
+    }
+    const pt = wb.addWorksheet('Petunjuk'); pt.getColumn(1).width = 110;
+    ['PETUNJUK PENGISIAN', '', '1. Isi mulai baris 2 sheet "Karyawan". Jangan ubah nama sheet dan judul kolom. Hapus 3 baris contoh jika masih ada.',
+      '2. Nama Karyawan: sama persis dengan isi QR sebelum _AMIGOO. QR "Hermawan Said R._AMIGOO" → tulis "Hermawan Said R."',
+      '3. Divisi: pilih Toko, Gudang, Admin, Kasir atau Sales Promotion (SPG titipan supplier; tester & checker kasir pilih Toko/Kasir sesuai tugasnya).',
+      '4. Aktif: Ya / Tidak (resign = Tidak). Kosong dianggap Ya.',
+      '5. Kode Kartu: kosongkan jika memakai kartu lama "Nama_AMIGOO". Isi hanya bila kartu bertipe "Nama#KODE_AMIGOO".',
+      '6. Tidak perlu mengisi hari libur. Senin–Sabtu semua wajib hadir; Minggu/tanggal merah Toko & Kasir wajib hadir, Gudang & Admin hanya jika piket. Yang tidak scan tercatat TIDAK HADIR.',
+      '7. Karyawan yang sudah ada akan diperbarui, yang baru ditambahkan. Tidak ada yang dihapus.', '8. Upload lewat Pengaturan → Karyawan → Upload Excel.'].forEach((t, i) => { const c = pt.getCell(i + 1, 1); c.value = t; if (!i) c.font = { bold: true, size: 13 }; });
+    saveBlob(await wb.xlsx.writeBuffer(), 'Template Karyawan Amigoo Masuk.xlsx');
+  } catch (e) { toast(e.message); }
+}
+async function kImport(e) {
+  const file = e.target.files[0]; if (!file) return; const msg = $('#kMsg'); msg.textContent = 'Membaca file…';
+  try {
+    await ensureExcel();
+    const wb = new ExcelJS.Workbook(); await wb.xlsx.load(await file.arrayBuffer());
+    const ws = wb.getWorksheet('Karyawan') || wb.worksheets[0], rows = [];
+    ws.eachRow((row, i) => { if (i === 1) return; const nama = cellText(row.getCell(1)).trim(); if (nama) rows.push({ baris: i, nama, divisi: cellText(row.getCell(2)), aktif: cellText(row.getCell(3)), kode: cellText(row.getCell(4)) }); });
+    if (!rows.length) { msg.textContent = 'Tidak ada data karyawan di file (isi mulai baris 2 sheet "Karyawan").'; return; }
+    msg.textContent = '';
+    modal({ title: 'Impor karyawan', okText: 'Impor Sekarang', html: `<p>Ditemukan <b>${rows.length}</b> baris di <b>${esc(file.name)}</b>. Yang sudah ada diperbarui, yang baru ditambahkan, tidak ada yang dihapus.</p>`,
+      onOk: async () => {
+        const r = await call('importKaryawan', { rows }); KAR = r.list; renderKar();
+        let h = `✅ Impor selesai: <b>${r.tambah}</b> ditambah, <b>${r.ubah}</b> diubah, ${r.sama} tidak berubah.`;
+        if (r.gagal.length) h += `<br><span style="color:var(--bad)">⚠ ${r.gagal.length} baris gagal:</span><br>` + r.gagal.map(g => `Baris ${g.baris} (${esc(g.nama)}): ${esc(g.alasan)}`).join('<br>');
+        $('#kMsg').innerHTML = h;
+      } });
+  } catch (err) { msg.textContent = 'Gagal membaca file: ' + err.message; }
+  e.target.value = '';
+}
+
+/* Daftar sederhana (penerima WA, petugas, tanggal merah, izin) */
+function simpleList(cfg) {
+  return async () => {
+    const list = await call(cfg.list); S.sl = S.sl || {}; S.sl[cfg.key] = list;
+    setBody(`<div class="card"><h3>${esc(cfg.title)}</h3>${cfg.note ? `<p class="muted">${cfg.note}</p>` : ''}<button class="btn" id="slAdd">+ Tambah</button><div class="tbl" style="margin-top:10px"><table><tr>${cfg.cols.map(c => `<th>${esc(c[0])}</th>`).join('')}<th></th></tr>${list.map((x, i) => `<tr>${cfg.cols.map(c => `<td>${esc(c[1](x))}</td>`).join('')}<td style="white-space:nowrap">${cfg.edit ? `<button class="btn ghost sm" data-e="${i}">Edit</button> ` : ''}<button class="btn ghost sm" data-x="${i}" style="color:var(--bad)">Hapus</button></td></tr>`).join('') || `<tr><td colspan="${cfg.cols.length + 1}" class="empty">Belum ada data</td></tr>`}</table></div></div>`);
+    const reload = () => SETF[cfg.key]();
+    $('#slAdd').onclick = () => cfg.form(null, reload);
+    $$('#setBody [data-e]').forEach(b => b.onclick = () => cfg.form(list[b.dataset.e], reload));
+    $$('#setBody [data-x]').forEach(b => b.onclick = () => { const x = list[b.dataset.x]; if (!confirm('Hapus ' + cfg.label(x) + '?')) return; call(cfg.del, cfg.delP(x)).then(reload).catch(er => toast(er.message)); });
+  };
+}
+const pForm = (title, html, act, get, reload) => modal({ title, html, onOk: async () => { await call(act, get()); reload(); } });
+SETF.pen = simpleList({ key: 'pen', title: 'Penerima link approval (WhatsApp)', note: 'Nomor ini menerima link Setujui/Tolak dari Security. Isi nomor Supervisor dan Manager (format 0812… atau 62812…).', list: 'penerimaList', del: 'hapusPenerima', delP: x => ({ nama: x.nama }), label: x => x.nama, edit: true,
+  cols: [['Nama', x => x.nama], ['No WA', x => x.wa], ['Peran', x => x.peran], ['Aktif', x => x.aktif]],
+  form: (x, rl) => pForm(x ? 'Edit penerima' : 'Tambah penerima', `<label>Nama</label><input id="pN" value="${esc(x ? x.nama : '')}"><label>No WhatsApp</label><input id="pW" value="${esc(x ? x.wa : '')}" placeholder="0812xxxxxxx"><label>Peran</label><select id="pP"><option>Supervisor</option><option ${x && x.peran === 'Manager' ? 'selected' : ''}>Manager</option></select><label>Aktif</label><select id="pA"><option>Ya</option><option ${x && x.aktif === 'Tidak' ? 'selected' : ''}>Tidak</option></select>`, 'savePenerima', () => ({ lama: x ? x.nama : '', nama: $('#pN').value, wa: $('#pW').value, peran: $('#pP').value, aktif: $('#pA').value }), rl) });
+SETF.pet = simpleList({ key: 'pet', title: 'Petugas Security (pilihan Pencatat & Pemeriksa)', list: 'petugasList', del: 'hapusPetugas', delP: x => ({ nama: x.nama }), label: x => x.nama, edit: true,
+  cols: [['Nama', x => x.nama], ['Aktif', x => x.aktif]],
+  form: (x, rl) => pForm(x ? 'Edit petugas' : 'Tambah petugas', `<label>Nama petugas</label><input id="pN" value="${esc(x ? x.nama : '')}"><label>Aktif</label><select id="pA"><option>Ya</option><option ${x && x.aktif === 'Tidak' ? 'selected' : ''}>Tidak</option></select>`, 'savePetugas', () => ({ lama: x ? x.nama : '', nama: $('#pN').value, aktif: $('#pA').value }), rl) });
+SETF.libur = simpleList({ key: 'libur', title: 'Tanggal merah / hari raya (jadwal 09:45–17:00)', note: 'Tanggal yang ditambahkan di sini memakai jadwal hari Minggu.', list: 'liburList', del: 'hapusLibur', delP: x => ({ tgl: x.tgl }), label: x => fmtTgl(x.tgl),
+  cols: [['Tanggal', x => fmtTgl(x.tgl)], ['Keterangan', x => x.ket]],
+  form: (x, rl) => pForm('Tambah tanggal merah', `<label>Tanggal</label><input type="date" id="lT"><label>Keterangan</label><input id="lK" placeholder="mis. Idul Fitri">`, 'saveLibur', () => ({ tgl: $('#lT').value, ket: $('#lK').value }), rl) });
+SETF.izin = simpleList({ key: 'izin', title: 'Izin / cuti karyawan (tidak dihitung mangkir)', list: 'izinList', del: 'hapusIzin', delP: x => ({ id: x.id }), label: x => x.nama,
+  cols: [['Nama', x => x.nama], ['Dari', x => fmtTgl(x.dari)], ['Sampai', x => fmtTgl(x.sampai)], ['Alasan', x => x.alasan]],
+  form: (x, rl) => pForm('Tambah izin / cuti', `<label>Karyawan</label><select id="zN">${KAR.length ? KAR.map(k => `<option>${esc(k.nama)}</option>`).join('') : ''}</select><div class="row"><div><label>Dari</label><input type="date" id="zD"></div><div><label>Sampai</label><input type="date" id="zS"></div></div><label>Alasan</label><input id="zA" placeholder="Sakit / cuti / izin">`, 'saveIzin', () => ({ nama: $('#zN').value, dari: $('#zD').value, sampai: $('#zS').value, alasan: $('#zA').value }), rl) });
+{ const base = SETF.izin; SETF.izin = async () => { if (!KAR.length) KAR = await call('karyawanList'); return base(); }; }
+
+SETF.piket = async () => {
+  if (!KAR.length) KAR = await call('karyawanList');
+  const list = await call('piketList', {});
+  setBody(`<div class="card"><h3>Piket hari Minggu / tanggal merah</h3><p class="muted">Karyawan gudang/admin hanya wajib masuk Minggu jika masuk daftar piket. Atur sebelum hari H.</p><button class="btn" id="pkAdd">+ Atur piket tanggal</button>
+    <div class="tbl" style="margin-top:10px"><table><tr><th>Tanggal</th><th>Petugas piket</th><th></th></tr>${list.map(x => `<tr><td>${esc(fmtTgl(x.tgl))}</td><td>${esc(x.names.join(', '))}</td><td><button class="btn ghost sm" data-p="${esc(x.tgl)}">Ubah</button></td></tr>`).join('') || '<tr><td colspan="3" class="empty">Belum ada jadwal piket</td></tr>'}</table></div></div>`);
+  const open = (tgl, names) => modal({ title: 'Atur piket', okText: 'Simpan',
+    html: `<label>Tanggal</label><input type="date" id="pkT" value="${esc(tgl || '')}"><label>Pilih karyawan piket</label><div class="klist" style="max-height:260px;overflow:auto">${KAR.filter(k => k.aktif === 'Ya').map(k => `<label class="chk"><input type="checkbox" data-k="${esc(k.nama)}" ${names.includes(k.nama) ? 'checked' : ''}> ${esc(k.nama)} <span class="muted">${esc(k.divisi)}</span></label>`).join('')}</div>`,
+    onOk: async () => { await call('savePiket', { tgl: $('#pkT').value, names: $$('#mBody [data-k]').filter(c => c.checked).map(c => c.dataset.k) }); SETF.piket(); } });
+  $('#pkAdd').onclick = () => open('', []);
+  $$('#setBody [data-p]').forEach(b => b.onclick = () => open(b.dataset.p, list.find(x => x.tgl === b.dataset.p).names));
+};
+
+SETF.user = async () => {
+  const list = await call('userList'); S.users = list;
+  setBody(`<div class="card"><h3>User</h3><p class="muted">Role: <b>manager</b> (semua), <b>supervisor</b> (lihat, approve, koreksi, lepas kunci), <b>admin</b> (lihat & download), <b>security</b> (hanya scan; 1 perangkat).</p><button class="btn" id="uAdd">+ Tambah user</button>
+    <div class="tbl" style="margin-top:10px"><table><tr><th>Username</th><th>Nama</th><th>Role</th><th>Aktif</th><th>Status</th><th></th></tr>${list.map((u, i) => `<tr><td><b>${esc(u.username)}</b></td><td>${esc(u.nama)}</td><td>${esc(u.role)}</td><td>${u.aktif === 'Ya' ? tagH('Aktif', 't-ok') : tagH('Nonaktif', 't-mute')}</td><td>${u.status ? tagH(u.status, 't-warn') : ''}</td>
+    <td style="white-space:nowrap"><button class="btn ghost sm" data-u="${i}">Edit</button> <button class="btn ghost sm" data-del="${i}" style="color:var(--bad)">Hapus</button>${u.status ? ` <button class="btn warn sm" data-r="${i}">Lepas kunci</button>` : ''}${u.bio ? ` <button class="btn ghost sm" data-bio="${i}">Cabut sidik jari</button>` : ''}</td></tr>`).join('')}</table></div></div>`);
+  const open = u => modal({ title: u ? 'Edit user' : 'Tambah user', okText: 'Simpan',
+    html: `<label>Username</label><input id="uU" value="${esc(u ? u.username : '')}" ${u ? 'disabled' : ''} placeholder="huruf kecil/angka"><label>Nama lengkap</label><input id="uN" value="${esc(u ? u.nama : '')}"><label>Role</label><select id="uR">${['manager', 'supervisor', 'admin', 'security'].map(r => `<option ${u && u.role === r ? 'selected' : ''}>${r}</option>`).join('')}</select><label>Aktif</label><select id="uA"><option>Ya</option><option ${u && u.aktif === 'Tidak' ? 'selected' : ''}>Tidak</option></select><label>Password ${u ? '(kosong = tidak diubah)' : '(min. 6 karakter)'}</label><input id="uP" type="text" autocomplete="off">`,
+    onOk: async () => { await call('saveUser', { baru: !u, username: $('#uU').value, nama: $('#uN').value, role: $('#uR').value, aktif: $('#uA').value, password: $('#uP').value }); SETF.user(); } });
+  $('#uAdd').onclick = () => open(null);
+  $$('#setBody [data-u]').forEach(b => b.onclick = () => open(list[b.dataset.u]));
+  $$('#setBody [data-del]').forEach(b => b.onclick = () => { const u = list[b.dataset.del]; modal({ title: 'Hapus user — ' + u.username, okText: 'Hapus permanen', okClass: 'danger',
+    html: `<p>Akun <b>${esc(u.nama)}</b> (${esc(u.role)}) akan dihapus dan tidak bisa login lagi. Riwayat absensi yang pernah dicatat akun ini <b>tetap tersimpan</b>. Jika hanya ingin menutup akses sementara, pilih Edit → Aktif = Tidak.</p><label>Ketik username <b>${esc(u.username)}</b> untuk konfirmasi</label><input id="dlU" autocomplete="off"><label>Alasan</label><input id="dlA">`,
+    onOk: async () => { await call('hapusUser', { username: u.username, konfirmasi: $('#dlU').value, alasan: $('#dlA').value }); toast('User dihapus'); SETF.user(); } }); });
+  $$('#setBody [data-bio]').forEach(b => b.onclick = () => { const u = list[b.dataset.bio]; modal({ title: 'Cabut login sidik jari — ' + u.username, okText: 'Cabut', okClass: 'warn',
+    html: '<p>HP milik akun ini tidak bisa lagi masuk dengan sidik jari sampai diaktifkan ulang (perlu login password). Gunakan jika HP hilang/diganti.</p><label>Alasan</label><input id="bcA">',
+    onOk: async () => { await call('bioCabut', { username: u.username, alasan: $('#bcA').value }); toast('Login sidik jari dicabut'); SETF.user(); } }); });
+  $$('#setBody [data-r]').forEach(b => b.onclick = () => { const u = list[b.dataset.r]; modal({ title: 'Lepas kunci — ' + u.username, okText: 'Lepas kunci', okClass: 'warn', html: '<label>Alasan</label><input id="rA">', onOk: async () => { await call('lepasKunci', { username: u.username, alasan: $('#rA').value }); SETF.user(); } }); });
+};
+SETF.audit = async () => {
+  const d = await call('audit');
+  setBody(`<div class="card"><h3>Audit log (150 terakhir)</h3><div class="tbl"><table><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Data</th><th>Lama → Baru</th><th>Alasan</th></tr>${d.audit.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="muted">${esc(r[4])} → ${esc(r[5])}</td><td>${esc(r[6])}</td></tr>`).join('')}</table></div></div>`);
+};
+
+/* ---------- Halaman approval dari link WhatsApp ---------- */
+async function aprPage(token) {
+  $('#login').classList.add('hidden'); $('#app').classList.add('hidden'); $('#approvePage').classList.remove('hidden');
+  const card = $('#aprCard');
+  const render = i => {
+    const jn = { MASUK: 'Masuk', 'IZIN KELUAR': 'Izin keluar', PULANG: 'Pulang cepat' }[i.jenis] || i.jenis;
+    const head = `<div style="display:flex;gap:12px;align-items:center">${i.foto ? `<img class="ph xl" src="${esc(i.foto)}" alt="">` : `<div class="ph xl">${initial(i.nama)}</div>`}<div><div class="muted">Permintaan approval — ${esc(jn)}</div><div style="font-size:22px;font-weight:800">${esc(i.nama)}</div><div class="muted">${esc(i.divisi || '')}</div></div></div>
+      <div class="apr-row"><span>Keterangan</span><b>${esc(i.ket)}</b></div><div class="apr-row"><span>Waktu</span><b>${esc(fmtTgl(i.tgl))} ${esc((i.jam || '').slice(0, 5))}</b></div>${i.alasan ? `<div class="apr-row"><span>Alasan</span><b>${esc(i.alasan)}</b></div>` : ''}`;
+    if (i.status === 'AKTIF') card.innerHTML = head + `<label>Alasan keputusan (wajib jika menolak)</label><input id="aA" placeholder="mis. izin sudah dikonfirmasi lewat WA"><div class="apr-btns"><button class="btn ok" id="aY">✔ SETUJUI</button><button class="btn danger" id="aN">✖ TOLAK</button></div><div class="msg" id="aM"></div>`;
+    else if (i.status === 'KEDALUWARSA') card.innerHTML = head + '<div class="msg" style="color:var(--bad)">Link sudah kedaluwarsa. Minta Security menekan “Ingatkan” untuk mengirim link baru.</div>';
+    else card.innerHTML = head + `<div class="msg" style="font-size:16px"><b style="color:${i.keputusan === 'DISETUJUI' ? 'var(--ok)' : 'var(--bad)'}">${esc(i.keputusan)}</b> oleh <b>${esc(i.oleh || '-')}</b>${i.alasanApr ? ' — ' + esc(i.alasanApr) : ''}<br><span class="muted">${esc(i.waktu || '')}</span></div>`;
+    if (i.status === 'AKTIF') {
+      const go = async k => {
+        $('#aY').disabled = $('#aN').disabled = true;
+        try { render(await call('aprDecide', { token, keputusan: k, alasan: $('#aA').value })); }
+        catch (e) { $('#aM').innerHTML = `<span style="color:var(--bad)">${esc(e.message)}</span>`; $('#aY').disabled = $('#aN').disabled = false; }
+      };
+      $('#aY').onclick = () => go('SETUJU'); $('#aN').onclick = () => go('TOLAK');
+    }
+  };
+  try { render(await call('aprInfo', { token })); } catch (e) { card.innerHTML = `<div class="msg" style="color:var(--bad)">${esc(e.message)}</div>`; }
+}
+
+/* ---------- Mulai ---------- */
+try { if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+(async function init() {
+  const m = /^#a=([A-Fa-f0-9]{16,64})$/.exec(location.hash);
+  if (m) return aprPage(m[1]);
+  const raw = loadSess();
+  if (raw) {
+    try {
+      const d = JSON.parse(raw); S.token = d.token; S.user = d.user;
+      const me = await call('me'); S.user = Object.assign(S.user, me);
+      return startApp();
+    } catch (e) {
+      if (e.net && S.token && S.user) return startApp(); // offline: tetap masuk dengan sesi tersimpan, data dikirim saat online
+      S.token = null; S.user = null; if (!e.habis) clearSess();
+    }
+  }
+  showLogin('', true);
+})();
+
+/* ---------- Izin datang terlambat (PIN) ---------- */
+let IZ = null;
+const tglPendek = t => (t ? fmtTgl(t) : '');
+async function loadIzin() {
+  try { IZ = await call('izinPinList'); renderIzinBox(); }
+  catch (e) { if (!e.habis) $('#izinBox').innerHTML = `<h3>Izin datang terlambat</h3>${errH(e)}`; }
+}
+function pesanPin(x) {
+  return `*IZIN ${x.jenis === 'KELUAR' ? 'KELUAR' : 'TERLAMBAT'}*\nKaryawan: ${x.nama}\nTanggal berlaku: ${tglPendek(x.tgl)}\nAlasan: ${x.alasan}\nPIN: *${x.pin}*\n(Berlaku 1x untuk karyawan ini saja. Berikan ke security ${x.jenis === 'KELUAR' ? 'saat karyawan akan keluar' : 'saat karyawan tiba'}.)`;
+}
+function renderIzinBox() {
+  if (!IZ) return;
+  const today = IZ.hariIni, stTag = x => {
+    const exp = x.status === 'AKTIF' && x.tgl < today ? 'KEDALUWARSA' : x.status;
+    return tagH(exp, { AKTIF: 't-warn', DIPAKAI: 't-ok', TERKUNCI: 't-bad' }[exp] || 't-mute');
+  };
+  $('#izinBox').innerHTML = `<h3>Beri izin (terlambat / keluar sebentar)</h3>
+    <p class="muted" style="margin-top:0">Pilih jenis izin, nama, dan tanggal berlaku; aplikasi membuat PIN 4 digit. <b>Terlambat</b>: berikan PIN ke security saat karyawan tiba (tidak dihitung terlambat). <b>Keluar sebentar</b> (akan kembali): berikan PIN saat karyawan keluar, tanpa menunggu approval. Tercatat siapa yang mengizinkan dan alasannya. Izin mendadak tetap lewat Minta Approval.</p>
+    <div class="row" style="flex-wrap:wrap;align-items:flex-end">
+      <div style="min-width:150px"><label>Jenis izin</label><select id="izJ"><option value="TERLAMBAT">Datang terlambat</option><option value="KELUAR">Keluar sebentar</option></select></div>
+      <div style="min-width:220px"><label>Karyawan</label><input id="izN" list="izNL" placeholder="Ketik nama" autocomplete="off"><datalist id="izNL">${IZ.karyawan.map(k => `<option value="${esc(k.nama)}">${esc(k.divisi)}</option>`).join('')}</datalist></div>
+      <div style="min-width:160px"><label>Tanggal berlaku</label><input type="date" id="izT" value="${esc(today)}" min="${esc(today)}"></div>
+      <div style="min-width:240px;flex:2"><label>Alasan (wajib)</label><input id="izA" placeholder="mis. antar anak ke dokter"></div>
+      <div style="flex:0"><button class="btn" id="izGo">Buat PIN</button></div></div>
+    <div class="msg" id="izMsg"></div>
+    <h3 style="margin-top:16px">Izin aktif &amp; terbaru</h3>
+    <div class="tbl"><table><tr><th>Berlaku</th><th>Jenis</th><th>Karyawan</th><th>Alasan</th><th>PIN</th><th>Dibuat oleh</th><th>Status</th><th></th></tr>${IZ.list.map((x, i) => `<tr><td>${esc(tglPendek(x.tgl))}</td><td>${x.jenis === 'KELUAR' ? 'Keluar' : 'Terlambat'}</td><td><b>${esc(x.nama)}</b></td><td>${esc(x.alasan)}</td><td><b style="letter-spacing:3px;font-size:16px">${x.status === 'AKTIF' ? esc(x.pin) : '••••'}</b></td><td class="muted">${esc(x.oleh)}</td><td>${stTag(x)}${x.status === 'DIPAKAI' ? `<div class="muted">${esc((x.dipakai || '').slice(11, 16))}</div>` : ''}${x.salah ? `<div class="muted">salah ${x.salah}x</div>` : ''}</td>
+      <td style="white-space:nowrap">${x.status === 'AKTIF' && x.tgl >= today ? `<button class="btn ghost sm" data-iw="${i}">Kirim WA</button> <button class="btn ghost sm" data-ib="${esc(x.id)}" style="color:var(--bad)">Batalkan</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="8" class="empty">Belum ada izin</td></tr>'}</table></div>`;
+  $('#izGo').onclick = async () => {
+    const b = $('#izGo'), m = $('#izMsg'); b.disabled = true; m.textContent = '';
+    try {
+      const r = await call('izinPinBuat', { nama: $('#izN').value.trim(), tgl: $('#izT').value, alasan: $('#izA').value, jenis: $('#izJ').value });
+      IZ = r; renderIzinBox(); showPin(r.baru);
+    } catch (e) { m.innerHTML = `<span style="color:var(--bad)">${esc(e.message)}</span>`; b.disabled = false; }
+  };
+  $$('#izinBox [data-ib]').forEach(b => b.onclick = async () => {
+    if (!confirm('Batalkan izin ini? PIN tidak berlaku lagi.')) return;
+    try { IZ = await call('izinPinBatal', { id: b.dataset.ib }); renderIzinBox(); } catch (e) { toast(e.message); }
+  });
+  $$('#izinBox [data-iw]').forEach(b => b.onclick = () => showPin(IZ.list[b.dataset.iw]));
+}
+function showPin(x) {
+  const txt = pesanPin(x);
+  modal({ title: x.jenis === 'KELUAR' ? 'PIN izin keluar' : 'PIN izin terlambat', okText: 'Salin pesan', okClass: 'ok', wide: false,
+    html: `<div style="text-align:center"><div class="muted">${esc(x.nama)} • berlaku ${esc(tglPendek(x.tgl))}</div><div style="font-size:56px;font-weight:800;letter-spacing:14px;margin:8px 0">${esc(x.pin)}</div><div class="muted">${esc(x.alasan)}</div></div>
+      <p class="muted" style="margin:12px 0 8px">Berikan PIN ini ke security ${x.jenis === 'KELUAR' ? 'saat karyawan akan keluar' : 'saat karyawan tiba'}. Berlaku 1x dan hanya untuk ${esc(x.nama)}.</p>
+      <a class="btn ghost block" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">Kirim lewat WhatsApp</a>`,
+    onOk: async () => { try { await navigator.clipboard.writeText(txt); toast('Pesan disalin'); } catch (e) { toast('Tidak bisa menyalin, kirim lewat WhatsApp'); } } });
+  $('#mCancel').textContent = 'Selesai';
+}
+</script>
+
+</body></html>
