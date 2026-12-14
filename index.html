@@ -138,6 +138,8 @@
   .apr-btns{display:flex;gap:10px;margin-top:16px}
   .apr-btns .btn{flex:1;padding:16px;font-size:18px}
 .lp-hero{border-radius:14px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,#1b7f4b,#26a269)}.lp-hero.lp-r{background:linear-gradient(135deg,#a32020,#d23b3b)}.lp-hero small{opacity:.9;font-size:13px}.lp-n{font-size:42px;font-weight:800;line-height:1.1}.lp-n span{font-size:17px;font-weight:600;opacity:.92}
+.bd-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.bd-t{background:#f1f4f7;border-radius:12px;padding:10px 2px;text-align:center}.bd-t b{display:block;font-size:28px}.bd-t i{font-style:normal;font-size:12px;color:#5b6778}.bd-t.g b{color:#1b7f4b}.bd-t.o b{color:#c26a00}.bd-t.r b{color:#c62828}.bd-t.b b{color:#1d4f91}
+.bd-h{font-weight:700;margin:12px 0 4px;font-size:14px}.bd-li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.bd-li small{color:var(--muted);display:block}.bd-ok{background:#e8f6ee;color:#1b7f4b;border-radius:12px;padding:12px;text-align:center;font-weight:700;margin:8px 0}.bd-note{color:var(--muted);font-size:13px;margin-top:8px}
 .lp-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.lp-t{background:#f1f4f7;border-radius:12px;padding:8px 2px;text-align:center}.lp-t b{display:block;font-size:22px}.lp-t i{font-style:normal;font-size:11px;color:#5b6778}.lp-t.lp-g b{color:#1b7f4b}.lp-t.lp-o b{color:#c26a00}.lp-t.lp-r b{color:#c62828}.lp-t.lp-b b{color:#1d4f91}
 .lp-card{background:#f7f9fb;border-radius:14px;padding:11px 12px;margin-top:10px}.lp-card h5{margin:0 0 6px;font-size:12px;letter-spacing:.5px;color:#46546a;text-transform:uppercase}
 .lp-tb{width:100%;border-collapse:collapse;font-size:14px}.lp-tb th{font-size:11px;color:#5b6778;text-align:center;font-weight:600;padding:2px}.lp-tb th:first-child,.lp-tb td:first-child{text-align:left}.lp-tb td{padding:7px 2px;border-top:1px solid #e6ebf0;text-align:center}.lp-tb td:first-child{font-weight:700}.lp-tb tfoot td{font-weight:800;border-top:2px solid #cfd6df}.lp-bad{color:#c62828;font-weight:700}
@@ -199,9 +201,11 @@
           <div class="cam"><video id="cam" playsinline muted autoplay></video><div class="frame"></div><button type="button" id="camFlip" class="btn sm" style="position:absolute;top:8px;right:8px;z-index:3;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.5)">⟲ Ganti kamera</button><div class="cmsg hidden" id="camMsg"></div></div>
           <div class="result idle" id="result" style="margin-top:10px"><div class="r-big">SIAP SCAN</div><div class="r-sub">Arahkan kamera ke QR ID Card</div></div>
         </div>
-        <div class="card" style="margin:0">
-          <h3>Hari ini <span class="muted" id="feedInfo"></span></h3>
-          <div class="feed" id="feed"><div class="empty">Belum ada scan</div></div>
+        <div>
+          <div class="card" style="margin:0 0 10px" id="board"><div class="empty">Memuat…</div></div>
+          <details class="card" style="margin:0" id="riwayat"><summary style="cursor:pointer;font-weight:700">Riwayat scan hari ini <span class="muted" id="feedInfo"></span></summary>
+            <div class="feed" id="feed" style="margin-top:8px"><div class="empty">Belum ada scan</div></div>
+          </details>
         </div>
       </div>
     </section>
@@ -835,12 +839,12 @@ function rebuildLocal() {
   S.L = L;
 }
 function applyBootFull(d) {
-  const keep = {}; ['karyawan', 'set', 'libur', 'piket', 'izin', 'petugas', 'jadwal', 'fotoVer', 'rows', 'last', 'tgl', 'serverNow', 'izinHariIni', 'izinKeluarHariIni'].forEach(k => { keep[k] = d[k]; });
+  const keep = {}; ['karyawan', 'set', 'libur', 'piket', 'izin', 'petugas', 'jadwal', 'fotoVer', 'rows', 'last', 'tgl', 'serverNow', 'izinHariIni', 'izinKeluarHariIni', 'lapPulangHariIni'].forEach(k => { keep[k] = d[k]; });
   S.boot = keep; LS.set('amgm_boot', keep); buildD(); rebuildLocal();
 }
 function applyLite(d) {
   if (!S.boot) return;
-  S.boot.rows = d.rows; S.boot.last = d.last; S.boot.tgl = d.tgl; S.boot.serverNow = d.serverNow; S.boot.izinHariIni = d.izinHariIni || []; S.boot.izinKeluarHariIni = d.izinKeluarHariIni || []; rebuildLocal();
+  S.boot.rows = d.rows; S.boot.last = d.last; S.boot.tgl = d.tgl; S.boot.serverNow = d.serverNow; S.boot.izinHariIni = d.izinHariIni || []; S.boot.izinKeluarHariIni = d.izinKeluarHariIni || []; S.boot.lapPulangHariIni = !!d.lapPulangHariIni; rebuildLocal();
 }
 const findRow = id => (S.L ? S.L.rows : []).find(r => r.id === id);
 
@@ -1355,17 +1359,19 @@ function renderFeed() {
     .concat(S.eph.map(e => ({ jam: e.jam, html: `<div class="fi ${e.cls}"><div><b>${esc(e.nama)}</b> <span class="tag t-mute">${esc(e.tag)}</span><div class="fx">${e.text}</div></div><div class="ftime">${esc(e.jam.slice(0, 5))}</div></div>` })));
   items.sort((a, b) => (a.jam < b.jam ? 1 : -1));
   el.innerHTML = items.length ? items.slice(0, 80).map(i => i.html).join('') : '<div class="empty">Belum ada scan</div>';
-  renderIzin();
+  renderIzin(); renderBoard();
   const mk = S.L.rows.filter(r => r.jenis === 'MASUK' && (r.status === 'OK' || r.status === 'DISETUJUI')).length;
   const byN = {}; S.L.rows.forEach(r => { (byN[C_norm(r.nama)] = byN[C_norm(r.nama)] || []).push(r); });
   let dlm = 0; Object.keys(byN).forEach(k => { const st = C_state(byN[k]).s; if (st === 'DI_DALAM' || st === 'IZIN_MENUNGGU' || st === 'PULANG_MENUNGGU') dlm++; });
   $('#feedInfo').textContent = `• ${mk} sudah masuk • ${dlm} di dalam toko`;
 }
-$('#feed').addEventListener('click', e => {
+function feedClick(e) {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const id = b.dataset.id, a = b.dataset.act;
-  if (a === 'minta') openMinta(id); else if (a === 'ingat') ingatkan(id); else if (a === 'wa') openWA(id); else if (a === 'temuan') openTemuan(id); else if (a === 'pin') openPin(id);
-});
+  if (a === 'minta') openMinta(id); else if (a === 'ingat') ingatkan(id); else if (a === 'wa') openWA(id); else if (a === 'temuan') openTemuan(id); else if (a === 'pin') openPin(id); else if (a === 'names') { S.showNames = !S.showNames; renderBoard(); }
+}
+$('#feed').addEventListener('click', feedClick);
+$('#board').addEventListener('click', feedClick);
 
 /* Keputusan approval yang baru datang: bunyi + getar + layar penuh */
 function detectChanges() {
@@ -1460,12 +1466,68 @@ function openLaporan() {
       <p class="muted" style="margin:10px 0 0">Laporan pagi sebaiknya dibuat setelah batas scan masuk (lewat 08:20 Senin–Sabtu, lewat 09:50 Minggu/tanggal merah). Laporan pulang setelah semua karyawan pulang.</p>` });
   $$('#mBody [data-lj]').forEach(b => b.onclick = () => buatLaporan(b.dataset.lj));
 }
+
+/* ===== PAPAN STATUS (dihitung di HP dari data lokal, jalan offline) ===== */
+function renderBoard() {
+  const el = $('#board'); if (!el || !S.L || !S.D) return;
+  const w = wita(nowMs()), tgl = S.L.tgl || w.tgl, jh = C_jenisHari(tgl, S.D.libur), jd = C_jadwal(S.D.set, jh);
+  const nowS = C_sec(w.jam), namesS = jd.pulang - 3600, cutS = C_sec(((S.D.set && S.D.set.tidakHadir) || '11:00') + ':00');
+  const namesTime = nowS >= namesS, late = nowS >= cutS;
+  const lapDone = !!((S.boot && S.boot.lapPulangHariIni) || S.lapLocal === tgl);
+  const byN = {}; S.L.rows.forEach(r => { (byN[C_norm(r.nama)] = byN[C_norm(r.nama)] || []).push(r); });
+  const hm = j => String(j || '').slice(0, 5);
+  const G = { belum: [], tdk: [], izin: 0, pulang: 0, di: 0, tunggu: [], luar: [], masih: [] };
+  Object.keys(S.D.kmap).forEach(key => {
+    const k = S.D.kmap[key], rs = byN[key] || [];
+    if (k.aktif !== 'Ya' && !rs.length) return;
+    const wj = C_wajib(S.D, k, tgl, jh), st = C_state(rs), s = st.s;
+    const tag = st.masuk && /TERLAMBAT/.test(st.masuk.ket || '') ? ' <span class="tag t-warn">terlambat</span>' : '';
+    const sp = C_sp(k) ? ' <span class="tag t-info">SPG</span>' : '';
+    const it = { nama: k.nama, divisi: k.divisi || '-' };
+    if (s === 'BELUM') {
+      if (wj.w) G.belum.push(it); else if (wj.why === 'IZIN/CUTI') G.izin++;
+    } else if (s === 'MASUK_DITOLAK') { if (wj.w) G.belum.push(it); }
+    else if (s === 'MASUK_MENUNGGU' || s === 'MASUK_PERLU') G.tunggu.push(Object.assign(it, { r: st.masuk, tx: 'Masuk ' + hm(st.masuk.jam) }));
+    else if (s === 'IZIN_MENUNGGU' || s === 'PULANG_MENUNGGU') { G.di++; G.tunggu.push(Object.assign(it, { r: st.row, tx: (s === 'PULANG_MENUNGGU' ? 'Pulang cepat ' : 'Izin keluar ') + hm(st.row.jam) })); }
+    else if (s === 'IZIN_KELUAR') { const z = rs.filter(r => r.jenis === 'IZIN KELUAR').pop(); G.luar.push(Object.assign(it, { tx: z ? 'keluar ' + hm(z.jam) + (z.alasan ? ' • ' + z.alasan : '') : '' })); }
+    else if (s === 'PULANG') G.pulang++;
+    else if (s === 'DI_DALAM') { G.di++; G.masih.push(Object.assign(it, { tx: 'masuk ' + hm(st.masuk.jam), tag: tag + sp })); }
+  });
+  const tdkNames = late && !lapDone, belumLbl = late ? 'Tidak hadir' : 'Belum masuk';
+  const semuaPulang = G.masih.length + G.luar.length + G.tunggu.length === 0 && G.pulang > 0;
+  const tiles = namesTime
+    ? [['o', G.masih.length + G.tunggu.filter(x => x.r && x.r.jenis !== 'MASUK').length, 'Masih di toko'], ['g', G.pulang, 'Sudah pulang'], ['r', G.belum.length, belumLbl]]
+    : [['b', G.di, 'Di toko'], ['g', G.pulang, 'Sudah pulang'], [late ? 'r' : 'o', G.belum.length, belumLbl]];
+  const li = x => `<div class="bd-li"><span><b>${esc(x.nama)}</b>${x.tag || ''}<small>${esc(x.tx || x.divisi)}</small></span></div>`;
+  let h = `<h3 style="margin-top:0">Papan status <span class="muted">${esc(hm(w.jam))} WITA</span></h3><div class="bd-tiles">${tiles.map(t => `<div class="bd-t ${t[0]}"><b>${t[1]}</b><i>${t[2]}</i></div>`).join('')}</div>`;
+  if (G.tunggu.length) {
+    h += `<div class="bd-h">⏳ Menunggu keputusan (${G.tunggu.length})</div>` + G.tunggu.map(x => {
+      const mn = x.r.status === 'MENUNGGU';
+      return `<div class="bd-li"><span><b>${esc(x.nama)}</b><small>${esc(x.tx)} • ${mn ? 'menunggu approval' : 'ditahan'}</small></span><button class="btn sm warn" data-act="${mn ? 'ingat' : 'minta'}" data-id="${esc(x.r.id)}">${mn ? 'Ingatkan' : 'Minta Approval'}</button></div>`;
+    }).join('');
+  }
+  if (G.luar.length) h += `<div class="bd-h">🚶 Izin keluar, belum kembali (${G.luar.length})</div>` + G.luar.map(li).join('');
+  const showMasih = namesTime || S.showNames;
+  if (G.masih.length) {
+    if (showMasih) {
+      const dv = {}; G.masih.forEach(x => { (dv[x.divisi] = dv[x.divisi] || []).push(x); });
+      h += `<div class="bd-h">🏪 ${namesTime ? 'Masih di toko, belum scan pulang' : 'Di toko'} (${G.masih.length})</div>` + Object.keys(dv).sort().map(d => `<div class="muted" style="font-size:12px;margin-top:6px">${esc(d.toUpperCase())}</div>` + dv[d].map(li).join('')).join('');
+      if (!namesTime) h += `<button class="btn sm ghost" data-act="names" style="margin-top:6px">Sembunyikan nama</button>`;
+    } else h += `<button class="btn sm ghost" data-act="names" style="margin-top:8px">Lihat nama (${G.masih.length} di toko)</button>`;
+  } else if (semuaPulang) h += `<div class="bd-ok">✅ Semua sudah pulang</div>`;
+  if (G.belum.length && tdkNames) h += `<div class="bd-h">❌ Tidak hadir (${G.belum.length})</div>` + G.belum.map(li).join('');
+  else if (G.belum.length && late) h += `<div class="bd-note">${G.belum.length} orang tidak hadir hari ini (sudah masuk laporan pulang).</div>`;
+  if (G.izin) h += `<div class="bd-note">Izin/cuti hari ini: ${G.izin} orang</div>`;
+  el.innerHTML = h;
+}
+setInterval(() => { if (isSec()) renderBoard(); }, 30000);
 async function buatLaporan(jenis) {
   const body = $('#mBody'); body.innerHTML = '<p>Menyiapkan laporan… (mengirim data scan lebih dulu)</p>';
   try {
     await sync(false);
     if (getQueue().length) throw new Error('Masih ada ' + getQueue().length + ' data scan yang belum terkirim ke server. Pastikan internet tersambung, lalu coba lagi agar laporan akurat.');
     const r = await call('laporan', { jenis: jenis, pencatat: (S.pet && S.pet.p) || '' });
+    if (jenis === 'PULANG') { S.lapLocal = (S.L && S.L.tgl) || ''; renderBoard(); }
     const txt = r.teks, v = r.v;
     const li = (x) => `<div class="lp-li"><span><b>${esc(x.nama)}</b>${x.divisi ? ' · ' + esc(x.divisi) : ''}${x.cat ? `<br><small>${esc(x.cat)}</small>` : ''}</span><span>${esc(x.info || '')}</span></div>`;
     const card = (h, inner) => `<div class="lp-card"><h5>${esc(h)}</h5>${inner}</div>`;
@@ -1473,7 +1535,7 @@ async function buatLaporan(jenis) {
     let det = '';
     if (v.jenis === 'PAGI') {
       det = tb + (v.terlambat.length ? card('Terlambat / izin', v.terlambat.map(li).join('')) : '')
-        + (v.belum.length ? card('Belum masuk', v.belum.map(n => `<span class="lp-chip">${esc(n)}</span>`).join('')) : '')
+        + (v.belum.length ? card(v.lblBelum || 'Belum masuk', v.belum.map(n => `<span class="lp-chip">${esc(n)}</span>`).join('')) : '')
         + card('Nama per divisi', `<div class="lp-det">${v.nama.map(d => `<b>${esc(d.d)} (${d.n}):</b> ${esc(d.nama.join(', ') || '-')}`).join('<br>')}</div>`);
     } else {
       det = (v.dalam.length ? card('Masih di dalam toko', v.dalam.map(li).join('')) : '') + (v.luar.length ? card('Izin keluar, belum kembali', v.luar.map(li).join('')) : '') + tb;
@@ -1535,7 +1597,7 @@ async function loadDash() {
 const DASH_F = [['semua', 'Semua'], ['belum', 'Belum absen'], ['sudah', 'Sudah masuk'], ['telat', 'Terlambat'], ['izinT', 'Izin terlambat'], ['menunggu', 'Menunggu approval'], ['ditahan', 'Ditahan/Mangkir'], ['luar', 'Izin keluar'], ['pulang', 'Sudah pulang'], ['libur', 'Tidak wajib hari ini']];
 function dashFilter(f, x) {
   switch (f) {
-    case 'belum': return x.wajib && x.hasil === 'BELUM ABSEN';
+    case 'belum': return x.wajib && x.state === 'BELUM' && (x.hasil === 'BELUM ABSEN' || x.hasil === 'TIDAK HADIR');
     case 'sudah': return x.acc;
     case 'telat': return x.hasil.indexOf('TERLAMBAT') === 0;
     case 'izinT': return x.hasil === 'IZIN TERLAMBAT';
@@ -1699,7 +1761,7 @@ const setBody = h => { $('#setBody').innerHTML = h; };
 const SETF = {};
 const SKEYS = [['JAM_MASUK_BIASA', 'Jam masuk Senin–Sabtu', 'JJ:MM'], ['JAM_PULANG_BIASA', 'Jam pulang Senin–Sabtu', 'JJ:MM'], ['TOLERANSI_BIASA_MENIT', 'Toleransi Senin–Sabtu (menit; scan ditolak mulai menit ke-N)', 'n'],
   ['JAM_MASUK_LIBUR', 'Jam masuk Minggu / tanggal merah', 'JJ:MM'], ['JAM_PULANG_LIBUR', 'Jam pulang Minggu / tanggal merah', 'JJ:MM'], ['TOLERANSI_LIBUR_MENIT', 'Toleransi Minggu / tanggal merah (menit)', 'n'],
-  ['ANTI_SCAN_GANDA_DETIK', 'Anti scan ganda (detik)', 'n'], ['APPROVAL_BERLAKU_MENIT', 'Masa berlaku link approval (menit)', 'n'], ['INGATKAN_MENIT', 'Bunyi pengingat jika approval belum dijawab (menit)', 'n'],
+  ['JAM_TIDAK_HADIR', 'Jam status Tidak Hadir (belum scan masuk)', 'JJ:MM'], ['ANTI_SCAN_GANDA_DETIK', 'Anti scan ganda (detik)', 'n'], ['APPROVAL_BERLAKU_MENIT', 'Masa berlaku link approval (menit)', 'n'], ['INGATKAN_MENIT', 'Bunyi pengingat jika approval belum dijawab (menit)', 'n'],
   ['KUNCI_SEPI_MENIT', 'Kunci login Security lepas otomatis setelah HP diam (menit)', 'n'], ['SESI_JAM', 'Lama sesi login (jam)', 'n'], ['SESI_INGAT_HARI', 'Lama sesi “ingat login” (hari)', 'n'], ['EXCEL_PASSWORD', 'Password file Excel', 't']];
 SETF.jadwal = async () => {
   const s = await call('getSettings');
@@ -1915,36 +1977,44 @@ let IZ = null;
 const tglPendek = t => (t ? fmtTgl(t) : '');
 async function loadIzin() {
   try { IZ = await call('izinPinList'); renderIzinBox(); }
-  catch (e) { if (!e.habis) $('#izinBox').innerHTML = `<h3>Izin datang terlambat</h3>${errH(e)}`; }
+  catch (e) { if (!e.habis && !$('#izJ')) $('#izinBox').innerHTML = `<h3>Beri izin</h3>${errH(e)}`; }
 }
 function pesanPin(x) {
   return `*IZIN ${x.jenis === 'KELUAR' ? 'KELUAR' : 'TERLAMBAT'}*\nKaryawan: ${x.nama}\nTanggal berlaku: ${tglPendek(x.tgl)}\nAlasan: ${x.alasan}\nPIN: *${x.pin}*\n(Berlaku 1x untuk karyawan ini saja. Berikan ke security ${x.jenis === 'KELUAR' ? 'saat karyawan akan keluar' : 'saat karyawan tiba'}.)`;
 }
 function renderIzinBox() {
   if (!IZ) return;
-  const today = IZ.hariIni, stTag = x => {
-    const exp = x.status === 'AKTIF' && x.tgl < today ? 'KEDALUWARSA' : x.status;
-    return tagH(exp, { AKTIF: 't-warn', DIPAKAI: 't-ok', TERKUNCI: 't-bad' }[exp] || 't-mute');
-  };
-  $('#izinBox').innerHTML = `<h3>Beri izin (terlambat / keluar sebentar)</h3>
+  const today = IZ.hariIni;
+  // Formulir dibuat SEKALI; penyegaran otomatis tiap 15 detik hanya memperbarui daftar,
+  // supaya isian yang sedang diketik tidak terhapus.
+  if (!$('#izJ')) {
+    $('#izinBox').innerHTML = `<h3>Beri izin (terlambat / keluar sebentar)</h3>
     <p class="muted" style="margin-top:0">Pilih jenis izin, nama, dan tanggal berlaku; aplikasi membuat PIN 4 digit. <b>Terlambat</b>: berikan PIN ke security saat karyawan tiba (tidak dihitung terlambat). <b>Keluar sebentar</b> (akan kembali): berikan PIN saat karyawan keluar, tanpa menunggu approval. Tercatat siapa yang mengizinkan dan alasannya. Izin mendadak tetap lewat Minta Approval.</p>
     <div class="row" style="flex-wrap:wrap;align-items:flex-end">
       <div style="min-width:150px"><label>Jenis izin</label><select id="izJ"><option value="TERLAMBAT">Datang terlambat</option><option value="KELUAR">Keluar sebentar</option></select></div>
-      <div style="min-width:220px"><label>Karyawan</label><input id="izN" list="izNL" placeholder="Ketik nama" autocomplete="off"><datalist id="izNL">${IZ.karyawan.map(k => `<option value="${esc(k.nama)}">${esc(k.divisi)}</option>`).join('')}</datalist></div>
+      <div style="min-width:220px"><label>Karyawan</label><input id="izN" list="izNL" placeholder="Ketik nama" autocomplete="off"><datalist id="izNL"></datalist></div>
       <div style="min-width:160px"><label>Tanggal berlaku</label><input type="date" id="izT" value="${esc(today)}" min="${esc(today)}"></div>
       <div style="min-width:240px;flex:2"><label>Alasan (wajib)</label><input id="izA" placeholder="mis. antar anak ke dokter"></div>
       <div style="flex:0"><button class="btn" id="izGo">Buat PIN</button></div></div>
     <div class="msg" id="izMsg"></div>
     <h3 style="margin-top:16px">Izin aktif &amp; terbaru</h3>
-    <div class="tbl"><table><tr><th>Berlaku</th><th>Jenis</th><th>Karyawan</th><th>Alasan</th><th>PIN</th><th>Dibuat oleh</th><th>Status</th><th></th></tr>${IZ.list.map((x, i) => `<tr><td>${esc(tglPendek(x.tgl))}</td><td>${x.jenis === 'KELUAR' ? 'Keluar' : 'Terlambat'}</td><td><b>${esc(x.nama)}</b></td><td>${esc(x.alasan)}</td><td><b style="letter-spacing:3px;font-size:16px">${x.status === 'AKTIF' ? esc(x.pin) : '••••'}</b></td><td class="muted">${esc(x.oleh)}</td><td>${stTag(x)}${x.status === 'DIPAKAI' ? `<div class="muted">${esc((x.dipakai || '').slice(11, 16))}</div>` : ''}${x.salah ? `<div class="muted">salah ${x.salah}x</div>` : ''}</td>
-      <td style="white-space:nowrap">${x.status === 'AKTIF' && x.tgl >= today ? `<button class="btn ghost sm" data-iw="${i}">Kirim WA</button> <button class="btn ghost sm" data-ib="${esc(x.id)}" style="color:var(--bad)">Batalkan</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="8" class="empty">Belum ada izin</td></tr>'}</table></div>`;
-  $('#izGo').onclick = async () => {
-    const b = $('#izGo'), m = $('#izMsg'); b.disabled = true; m.textContent = '';
-    try {
-      const r = await call('izinPinBuat', { nama: $('#izN').value.trim(), tgl: $('#izT').value, alasan: $('#izA').value, jenis: $('#izJ').value });
-      IZ = r; renderIzinBox(); showPin(r.baru);
-    } catch (e) { m.innerHTML = `<span style="color:var(--bad)">${esc(e.message)}</span>`; b.disabled = false; }
+    <div id="izList"></div>`;
+    $('#izGo').onclick = async () => {
+      const b = $('#izGo'), m = $('#izMsg'); b.disabled = true; m.textContent = '';
+      try {
+        const r = await call('izinPinBuat', { nama: $('#izN').value.trim(), tgl: $('#izT').value, alasan: $('#izA').value, jenis: $('#izJ').value });
+        IZ = r; $('#izN').value = ''; $('#izA').value = ''; renderIzinBox(); showPin(r.baru);
+      } catch (e) { m.innerHTML = `<span style="color:var(--bad)">${esc(e.message)}</span>`; }
+      b.disabled = false;
+    };
+  }
+  const dl = $('#izNL'); if (dl) dl.innerHTML = IZ.karyawan.map(k => `<option value="${esc(k.nama)}">${esc(k.divisi)}</option>`).join('');
+  const stTag = x => {
+    const exp = x.status === 'AKTIF' && x.tgl < today ? 'KEDALUWARSA' : x.status;
+    return tagH(exp, { AKTIF: 't-warn', DIPAKAI: 't-ok', TERKUNCI: 't-bad' }[exp] || 't-mute');
   };
+  $('#izList').innerHTML = `<div class="tbl"><table><tr><th>Berlaku</th><th>Jenis</th><th>Karyawan</th><th>Alasan</th><th>PIN</th><th>Dibuat oleh</th><th>Status</th><th></th></tr>${IZ.list.map((x, i) => `<tr><td>${esc(tglPendek(x.tgl))}</td><td>${x.jenis === 'KELUAR' ? 'Keluar' : 'Terlambat'}</td><td><b>${esc(x.nama)}</b></td><td>${esc(x.alasan)}</td><td><b style="letter-spacing:3px;font-size:16px">${x.status === 'AKTIF' ? esc(x.pin) : '••••'}</b></td><td class="muted">${esc(x.oleh)}</td><td>${stTag(x)}${x.status === 'DIPAKAI' ? `<div class="muted">${esc((x.dipakai || '').slice(11, 16))}</div>` : ''}${x.salah ? `<div class="muted">salah ${x.salah}x</div>` : ''}</td>
+      <td style="white-space:nowrap">${x.status === 'AKTIF' && x.tgl >= today ? `<button class="btn ghost sm" data-iw="${i}">Kirim WA</button> <button class="btn ghost sm" data-ib="${esc(x.id)}" style="color:var(--bad)">Batalkan</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="8" class="empty">Belum ada izin</td></tr>'}</table></div>`;
   $$('#izinBox [data-ib]').forEach(b => b.onclick = async () => {
     if (!confirm('Batalkan izin ini? PIN tidak berlaku lagi.')) return;
     try { IZ = await call('izinPinBatal', { id: b.dataset.ib }); renderIzinBox(); } catch (e) { toast(e.message); }
