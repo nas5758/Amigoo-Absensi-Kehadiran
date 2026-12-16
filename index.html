@@ -1749,7 +1749,7 @@ async function buildExcel(d) {
 }
 
 /* ---------- Pengaturan (Manager) ---------- */
-const SET_TABS = [['jadwal', 'Jadwal & Aturan'], ['kar', 'Karyawan'], ['pen', 'Penerima Approval (WA)'], ['pet', 'Petugas Security'], ['libur', 'Tanggal Merah'], ['piket', 'Piket Minggu'], ['izin', 'Izin / Cuti'], ['user', 'User & Kunci'], ['audit', 'Audit Log']];
+const SET_TABS = [['jadwal', 'Jadwal & Aturan'], ['kar', 'Karyawan'], ['pen', 'Penerima Approval (WA)'], ['pet', 'Petugas Security'], ['libur', 'Tanggal Merah'], ['piket', 'Piket Minggu'], ['izin', 'Izin / Cuti'], ['user', 'User & Kunci'], ['audit', 'Audit Log'], ['arsip', 'Arsip Data']];
 function openSet(sub) {
   S.setSub = sub;
   $('#setNav').innerHTML = SET_TABS.map(t => `<button class="${t[0] === sub ? 'active' : ''}" data-s="${t[0]}">${esc(t[1])}</button>`).join('');
@@ -1771,6 +1771,32 @@ SETF.jadwal = async () => {
     const o = {}; $$('#setBody [data-k]').forEach(i => { o[i.dataset.k] = i.value; });
     try { await call('saveSettings', { settings: o }); $('#sMsg').innerHTML = '<span style="color:var(--ok)">Tersimpan. HP Security memakai pengaturan baru setelah sinkron berikutnya (maks. 5 menit).</span>'; } catch (e) { $('#sMsg').innerHTML = `<span style="color:var(--bad)">${esc(e.message)}</span>`; }
   };
+};
+
+
+/* Arsip data lama (Manager) */
+SETF.arsip = async () => {
+  setBody('<div class="card"><h3>Arsip data lama</h3><div class="muted">Memuat…</div></div>');
+  const draw = (r, msgH) => {
+    const tb = r.sheets.map(x => `<tr><td>${esc(x.nama)}</td><td style="text-align:right">${x.total}</td><td style="text-align:right"><b>${x.arsip}</b></td></tr>`).join('');
+    const lg = (r.log || []).map(l => `<tr><td>${esc(l.waktu)}</td><td>${esc(l.oleh)}</td><td>sebelum ${esc(l.cutoff)}</td><td style="text-align:right">${l.jumlah}</td><td><a href="${esc(l.url)}" target="_blank" rel="noopener">Buka</a></td></tr>`).join('');
+    setBody(`<div class="card"><h3>Arsip data lama</h3>
+      <p class="muted">Memindahkan data scan lama ke file spreadsheet arsip baru, lalu menghapusnya dari file utama supaya file tetap ringan. Data karyawan, user, pengaturan, dan foto tidak disentuh. Disarankan 1 kali setahun.</p>
+      <div class="row" style="align-items:flex-end"><div style="max-width:220px"><label>Simpan data terakhir berapa bulan?</label><input type="number" id="arB" min="3" max="60" value="${r.bulan}"></div>
+      <div style="flex:0;white-space:nowrap"><button class="btn ghost" id="arCek">Cek dulu</button> <button class="btn" id="arGo" ${r.jumlah ? '' : 'disabled'}>Arsipkan sekarang</button></div></div>
+      <p>Data sebelum tanggal <b>${esc(r.cutoff)}</b> akan dipindahkan: <b>${r.jumlah}</b> baris.</p>
+      <div class="tbl"><table><tr><th>Sheet</th><th>Total baris</th><th>Akan diarsipkan</th></tr>${tb}</table></div>
+      <div class="msg" id="arMsg">${msgH || ''}</div></div>
+      <div class="card"><h3>Riwayat arsip</h3>${lg ? `<div class="tbl"><table><tr><th>Waktu</th><th>Oleh</th><th>Batas</th><th>Baris</th><th>File</th></tr>${lg}</table></div>` : '<div class="muted">Belum pernah mengarsipkan.</div>'}</div>`);
+    $('#arCek').onclick = async () => { try { draw(await call('arsip', { bulan: $('#arB').value, mode: 'cek' })); } catch (e) { if (!e.habis) $('#arMsg').innerHTML = `<span style="color:var(--bad)">${esc(e.message)}</span>`; } };
+    $('#arGo').onclick = async () => {
+      if (!confirm(`Pindahkan ${r.jumlah} baris data sebelum ${r.cutoff} ke file arsip baru dan hapus dari file utama?\n\nPastikan tidak ada yang sedang memakai spreadsheet.`)) return;
+      const b = $('#arGo'); b.disabled = true; $('#arMsg').textContent = 'Mengarsipkan… mohon tunggu, jangan tutup halaman.';
+      try { const x = await call('arsip', { bulan: $('#arB').value, mode: 'jalankan' }); draw(await call('arsip', { bulan: $('#arB').value, mode: 'cek' }), `<span style="color:var(--ok)">Selesai. ${x.jumlah} baris dipindahkan. <a href="${esc(x.url || '#')}" target="_blank" rel="noopener">Buka file arsip</a></span>`); }
+      catch (e) { b.disabled = false; if (!e.habis) $('#arMsg').innerHTML = `<span style="color:var(--bad)">${esc(e.message)}</span>`; }
+    };
+  };
+  try { draw(await call('arsip', { bulan: 12, mode: 'cek' })); } catch (e) { if (!e.habis) setBody(errH(e)); }
 };
 
 /* Karyawan */
